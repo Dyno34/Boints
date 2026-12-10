@@ -1,0 +1,2682 @@
+﻿Gran Turismo 4: The Ultimate Guide Cheat Sheet
+Compiled by TeaKanji
+Guide Summary
+Links & Resources
+Main Channel (TeaKanji)
+
+
+“Ultimate Guide” video:
+Gran Turismo 4: The Ultimate Guide
+
+
+“How to Fix Understeer” tuning guide:
+Gran Turismo 4: How to Fix Understeer
+
+
+“Gear Trick” explained:
+Gran Turismo's "Gear Trick" Explained
+
+
+Shorts playlist:
+Gran Turismo 4 Shorts - YouTube
+
+Second Channel (TeaVault)
+
+Rigidity Refresh & Rigidity Increase comparison:
+Gran Turismo 4: Rigidity Wear & Increase Rigidity Comparison
+
+Racing Brakes straight-line effectiveness comparison:
+Gran Turismo 4: Do Racing Brakes Actually Work?
+
+Racing Brakes trail-braking effectiveness comparison:
+Gran Turismo 4: Do Racing Brakes Affect Turning?
+
+
+Tyre dimensions comparison:
+Gran Turismo 4: Tyre Dimensions Comparison
+
+
+Other Resources
+
+
+Tune list: Gran Turismo 4: The Ultimate Guide Tune List
+
+
+Tips & tricks: Gran Turismo 4 tips & tricks for new and returning players : r/granturismo4
+Welcome
+* Region differences 
+   * NTSC-U = USA/Canada, PAL = Europe/Africa/West Asia, NTSC-J = Japan
+      * Korean version is NTSC-J with slight changes
+   * Mission 34 is much easier on PAL (explained later)
+   * Used lots differ between regions
+      * PAL used lot spreadsheet
+      * NTSC-U used lot spreadsheet
+   * PAL has lighter, more unstable handling over bumps and curbs
+      * As PAL runs at 50 FPS, there’s less 10 physics calculations per second than NTSC versions
+   * Many MR race cars on PAL have a stuttering effect at high speeds where the car constantly loses and re-gains grip, causing much faster tyre wear at high speeds
+      * PAL’s racing tyres generally wear 2-3 laps faster as a result
+   * PAL AI is slower in late-game events (usually with MR race cars like LMP’s), likely due to the stutter effect
+   * NTSC regions offer 480p display setting that disables interlacing for more crisp graphics
+      * Need to enable 480p every time you open the game, or use Silent’s de-interlace patch instead
+      * Don’t use 1080i, as it’s still interlaced and looks blurry
+   * NTSC-J has different S licence tests on Opera Paris and Nürburgring using LMP’s
+      * S-13 (Audi R8 at Infineon) also has slower times to beat, as ASM / TCS are stronger and slow down the car more
+   * NTSC-U and PAL have more ease-of-life changes compared to NTSC-J
+      * Can’t go to the next licence test from the pre-race menu in NTSC-J, you need to exit to the licence test select screen and go to the next one
+      * Need to go through extra menus on NTSC-J to exit a race quickly after you’ve crossed the finish line
+      * Can’t switch between A-spec and B-spec when pitting in NTSC-J
+   * The original release of NTSC-J has an exploit that lets you upgrade a car for free
+      * See here for a demonstration
+   * In-race music differs between regions
+      * NTSC-J has a mix of licenced music and Masahiro Andoh instrumental jazz fusion tracks
+      * PAL removes Andoh tracks and adds new licenced tracks
+      * Roughly ⅓ of tracks were removed in NTSC-U
+   * Some regions have different cars / car names
+      * Korean version has extra Hyundai cars (eg. Click Type-R)
+      * Esso Ultraflo Supra was removed in NTSC-U
+      * Mini Cooper 1.3i was removed in PAL and NTSC-U
+   * Some car stats were slightly changed between regions
+      * Some cars on PAL / NTSC-J / Korea have differences due to different liveries (eg. Esso / Exxon)
+         * Toyota GT-One Race Car (TS020)
+            * 49:51 weight distribution (vs. 50:50 on NTSC-U)
+            * 28 drag coefficient (vs. 22 on NTSC-U)
+            * 102 / 106 grip modifiers (vs. 101 / 105 on NTSC-U)
+         * Dodge Viper GTS-R Team Oreca Race Car
+            * 36 drag coefficient (vs. 28 on NTSC-U)
+         * Peugeot 206 Rally Car 
+            * 36 drag coefficient (vs. 33 on NTSC-U)
+      * On NTSC-J only, Corvette Z06 (C2) Race Car has higher power and lower grip (88 / 93 grip modifiers vs. 90 / 50 on other regions)
+   * Online Public Beta version has stronger driving aids (most noticeable in licence tests)
+   * NTSC-J doesn’t have ‘original’ parts in the Tuner Village tune shops
+   * See full list of region differences here
+* Hardware / emulator differences
+   * DualShock 2 has pressure-sensitive buttons, allowing you to lightly accelerate or brake
+   * Most controllers on emulator don’t have pressure-sensitive buttons
+      * Use left analog stick to steer the car instead of arrow buttons
+      * For analog acceleration/brake, use right analog stick or re-map to triggers
+         * Option 1: use Silent’s adjusted trigger sensitivity codes
+         * Option 2: set up a controller profile in PCSX2 1.7 Qt nightly to map analog stick inputs to L2/R2
+            * Step 1: in-game, map acceleration to R2 and brake to left analog stick down
+            * Step 2: in PCSX2, open the controller settings, click New Profile in the bottom-left, name it something, then say yes to copy all settings from the current profile
+            * Step 3: unset L2 and R2 so nothing is mapped to them, then set left trigger to left analog stick down and right trigger to right analog stick up
+            * Step 4: right click on GT4 in the games list, click Properties, then set the Input Profile to the new profile you made
+   * On PAL on emulator, use Silent’s de-interlace patch for improved graphics
+      * Make sure de-interlacing is disabled or set to default in the emulator’s graphics settings
+   * Also consider lowering the analog sensitivity in the controller settings to around 1.10 or lower for more precise turning
+   * Use the most recent nightly build of PCSX2 for better compatibility, Vulkan display processing and cleaner UI
+      * See Rowdy’s GT4 Emulation Guide for suggested settings
+* Hidden options menu for camera adjustment
+   * Controller 2 while on options screen: L1 Up L2 Down R1 Left R2 Right Start Start
+   * Distance (320), zoom (optional) and overscan factor (0.80)
+* Cheat codes for quickly progressing through the game (discovered by Nenkai)
+   * Must be day 365 or later for codes to work
+      * See ‘Days’ section in General Tips and Tricks for ways to quickly pass days
+   * 10.000.000 Credits: Select, Left, Right, Right, Down, Up, Up, Left, Down, Up, Right, Left, Down, L1, R1, Select
+   * Pass a licence: Select, R1, Select, R1, Select, L2, L2, R2, R2, L1, Select, Select
+   * Gold a specific licence test: Select, Select, R1, R2, L2, L2, Select, L1, R1, Select, R2, L1, Select
+   * Gold an event (doesn’t work for every event): Select, L1, Up, Up, Select, R1, Down, Down, Select, L2, Select, R2, Select
+* Auto-save can corrupt your save file if you’re not careful
+   * Turn it off in the Misc options menu
+      * The game will still auto-save when you buy or switch cars
+   * Save often from your garage to avoid losing progress
+* If you’re playing the Spec II mod (last updated v1.10)
+   * Most cars come with road tyres or sports hards  - upgrade to sports softs ASAP (especially since their prices are heavily reduced compared to vanilla GT4)
+   * Impreza Spec C was heavily nerfed (RIP) and its grip modifiers were reduced from 103 / 105 to 101 / 102, and the Impreza Rally Car Prototype is no longer obtained from Capri Rally Normal, meaning you need to find a car for dirt/snow by other means
+      * Use one of my other road car builds (road cars have an advantage due to 30 / 30 downforce and high grip modifiers)
+      * Obtain and tune the Mine’s Lancer Evo VI from Race of Turbo Sport (has 102 / 103 grip modifiers and can get 30 / 35 downforce)
+      * Obtain the Impreza Rally Car '01 from Stars of Pleiades one-make (has near-identical stats to the Prototype)
+      * Obtain the Lancer Evo Super Rally Car from El Capitan 200 Miles (highest grip modifiers of all 4WD rally cars with 105 / 105)
+   * Some cars can get a rear wing for an extra 30 / 30 downforce compared to vanilla, and can be obtained early in a playthrough, making them vastly superior to most cars in their class
+      * GT LM Race Car (from missions 25-29) can get 68 / 83 downforce
+      * Impreza Super Touring Car (from Dream Car Championship) can get 43 / 48 downforce
+      * Impreza Rally Car Prototype (from Swiss Alps Hard) can get 43 / 48 downforce
+         * This makes it arguably the best rally car in the game, making it well worth obtaining early
+   * RSC Rally Raid is no longer the prize from Capri Rally Easy - for grinding credits in the early game, Camaro and TT one-makes are better options
+   * Motor Sport Elise was heavily buffed and is now one of the grippiest cars in the game when equipped with rear wing and 15 / 35 downforce - there is a direct route to it by winning the Elise 111R from British Lightweight, then using it in Elise one-make
+   * Deutsche Touring Car Meisterschaft now awards the Audi R8, making it both the easiest way to get a late-game car, and the most efficient way to grind credits with B-spec (using the Abt Audi TT-R won from TT one-make)
+   * Many hidden stats were changed, making some tunes incompatible between vanilla and Spec II (eg. Saleen S7 weight distribution changed from 53:47 to 40:60)
+      * Over 200 cars received a buff to their engine brake stat (most noticeably classic and kei cars), giving them faster gear shifts and allowing them to lose speed more easily off-throttle
+      * See all changes that Spec II made to chassis, drag/downforce, engine and drivetrain stats here
+General Tips & Tricks
+* ASM & TCS
+   * ASM slows down the car whenever it begins to lose grip, so stability is maintained
+      * Usually causes loss of speed as you turn into corners, especially with RWD’s
+      * Almost always useless once you learn how to drive properly
+      * Best to set both Understeer and Oversteer to 0 so the car has as much speed as possible in corners
+      * Apply basic tuning, add a ballast or equip an LSD if the car becomes unstable after disabling ASM
+   * TCS slows down the car to prevent wheelspin
+      * Usually activates when launching, exiting corners or going over bumps
+         * If set very strong, can also activate while entering corners or doing light turns
+      * TCS can be set to 0 for most cars with no wheelspin issues, so speed isn’t reduced
+      * Use TCS 1 for powerful cars that tend to wheelspin (eg. LMP’s)
+   * ASM and TCS need to be disabled per-car in the car settings menu
+      * Press Start in the garage main menu to access it for the car you’re currently in
+   * Try to prevent wheelspin when launching powerful cars with 0 TCS
+      * Launch in 2nd gear or higher using manual
+      * Tap accelerator repeatedly, or let go temporarily, until the car begins to grip (digital inputs)
+      * Half-throttle until the car begins to grip (analog inputs)
+      * Launch the car at a lower RPM
+      * Buy the custom transmission and either lengthen 1st gear or stretch the final drive
+      * Reduce the car’s power
+      * Place a ballast on top of the spinning wheels (-50 balance for FF’s, 50 balance for other drivetrains)
+   * ASM and/or TCS is enabled in many licence tests and missions, with no way to disable it
+      * Assists won’t activate as long as the car isn’t accelerating, so let go of the accelerator mid-corner
+      * Wait until directly facing the corner exit to accelerate out, to prevent understeer and acceleration loss
+* Driving in manual
+   * When driving in automatic, the car can gear up or down mid-corner unexpectedly
+      * Keeping the car in a higher gear when exiting corners will increase stability
+      * Holding R2 will hold the car’s gear, prevent downshifts
+   * Gearing up at specific RPM’s can improve acceleration in many cars (explained later)
+   * Practice driving in manual using a 4WD on a technical track (eg. Motorland)
+   * The flashing red number in the HUD will suggest which gear to keep the car in
+      * Not always reliable, as it can suggest unnecessary changes
+* Engine wear
+   * New/prize cars have peak performance up until 1,000km / 620 miles
+   * Engine wear occurs from 1,000km / 620 miles to 12,000km / 7,500 miles
+   * 5% power reduction will slowly apply
+   * Also reduces the car’s sell price
+   * Engine wear can’t be undone
+   * Almost all used cars have full engine wear (excluding rare 10km used cars)
+* Rigidity wear
+   * Begins to occur after 500km / 310 miles
+   * Usually noticeable after 1,000km / 620 miles, especially in FR’s and MR’s
+   * Reduces grip and makes the car more likely to spin out when turning or going over curbs and bumps
+   * Almost all used cars have full rigidity wear (excluding rare 10km used cars)
+   * Can be restored back to normal for 50,000 credits in the tune shop
+      * Best to refresh powerful RWD’s that were bought used with high mileages (eg. Griffith 500, Corvette Grand Sport) or were used in long endurances
+* Rigidity increase
+   * From my testing, it does the opposite of what it says it does: it reduces grip and makes the car slower in corners, as it takes longer to regain grip and accelerate
+   * Makes powerful race cars like LMP’s feel unbalanced, as it’s harder to correct the car’s direction after you make a turn
+   * As the car’s rigidity begins to wear, the negative effects of the increase become more apparent, as the car will lose even more grip and will have worse body roll than without the increase
+   * Avoid buying it, as it can’t be undone once purchased
+* Oil changes
+   * Three oil states: normal, clean and dirty
+   * New/prize cars have normal oil once received
+   * Oil change turns oil to clean and gives 5% power boost for 200km / 126 miles
+   * Oil turns from clean to normal from 200km / 126 miles to 300km / 185 miles
+   * Oil turns from normal to dirty after 5,300km / 3,250 miles
+   * Dirty oil reduces power by 5%
+   * Almost all used cars have dirty oil, so change oil immediately
+* Exit and re-enter an event to reset the line-up
+   * Does not count as a loss in your game status, nor does it add a day (as long as you don’t select A-spec or B-spec to start the race)
+   * Makes events like 1000 miles!, World Classic Car and GTWC much easier, as you can reset until you find a line-up without any ‘rabbits’
+* Days
+   * Increased by entering a licence test / free run / machine test, starting a race or mission, buying wheels / rear wing from GT Auto, earning a prize car, buying or selling a car, or using photo travel
+      * Fastest way to cycle through days is by entering a mission, starting it, immediately exiting (don’t “retry”), starting the mission again, then repeating over and over
+         * I-B licence required to enter a mission
+         * Doesn’t count as a loss in your game status
+      * Buying wheels from GT Auto repeatedly also passes days quickly, but requires a lot of credits
+   * Used car line-ups change every 7 days and loop after 700 days
+   * See spreadsheets for PAL and NTSC-U used cars
+* A-spec points
+   * Can earn 1 to 200 points per race (250 in missions)
+   * Points are earned per-race; repeating the same race over and over won’t increase your overall A-spec point count
+   * Points are determined based on your car’s ‘base value’ along with tyres, power, weight and downforce
+      * Base values can be viewed here
+      * Drivetrain, brakes, rigidity and suspension do not affect points
+   * Your car is compared to the rest of the line-up
+      * If your car is evenly matched with all 5 opponents, you’ll earn 60 points
+      * Bringing a much more powerful car will award 10 or less points
+      * If one opponent is much more powerful than the others (eg. the AC 427 in World Classic Car), it can raise the A-spec points earned
+   * Some cars have broken ‘base values’
+      * The Dodge Ram 1500 gets 200 A-spec points in almost every race
+   * A-spec points are just for challenge and/or bragging rights; you don’t get anything for reaching a certain amount
+* General driving tips
+   * To handle cars properly, one must have a basic understanding of weight transfer
+      * As the car turns, its weight moves to the other side, in a phenomena known as ‘body roll’
+      * It takes a moment for weight to return to the center once the car is straightened
+      * If you suddenly turn from one direction to the other, the car’s weight will shift rapidly to the opposite side
+         * This can enable a sharper turn, but in most cases, it causes instability and can make the car spin out
+         * Counter-steering too aggressively will cause the car to swing aggressively in the opposite direction, further increasing the chance of spinning out
+      * The car’s weight also moves to the rear while accelerating, and to the front while braking
+      * If you brake or accelerate suddenly while the car’s weight hasn’t centred yet after turning, the car can also lose balance
+   * How each car reacts to weight transfer will depend on its wheelbase, suspension setup, its weight balance and the position of its center of gravity (CoG)
+      * A car with a short wheelbase (the length between the front and rear wheels) will be more susceptible to forward-and-back weight transfer, while a car with a long wheelbase will feel more stable
+      * A front-heavy car will generally be more stable and will have shorter braking distances, as more weight is placed on the front wheels while braking and entering corners
+         * While the car is easier to drive, it also becomes much more difficult to turn, causing understeer
+         * The car’s wheelbase or weight distribution aren’t viewable in-game, but you can find them in the SpecDB spreadsheet
+      * A rear-heavy car will be more susceptible to the effects of weight transfer, as the front is too light to act as an anchor for the rest of the car
+         * A skilled driver can use this to their advantage, as the car is able to pivot much more easily when entering and exiting corners
+      * Civilian cars are usually front-heavy for safer driving (and also cheaper to build), while race cars are usually rear-heavy for the best turning possible
+      * Tips on how to tune your car’s suspension to mitigate weight transfer/body roll are explained later
+   * The position of the car’s engine will impact its weight balance and handing greatly, as the engine is one of the heaviest objects in the car
+      * FF’s (front engine front wheel drive) are usually massively front-heavy by design, as there needs to be enough weight on the front wheels for them to maintain traction
+         * As weight moves away from the front wheels while accelerating, FF’s struggle with traction if the car has too much torque, especially if TCS is disabled
+            * A big reason why lightweight FF’s (eg. Civic Type R) usually have small engines with low torque production, but run at high-RPM’s to make up for it
+            * Other FF’s with large engines (eg. Dodge SRT4) often weigh 1500kg+ to ensure there’s always enough weight at the front
+      * FR’s (front engine rear wheel drive) are often front-heavy, but it depends on the car’s weight and engine size
+         * FR’s often struggle with traction when launching and exiting corners as there isn’t enough weight on the rear wheels
+         * Most FR’s are quite beginner-friendly, as having weight at the front promotes better braking and cornering stability
+         * Many FR’s strive for a “50:50” weight distribution, where the car’s weight between the front and rear axles is perfectly distributed to encourage sporty driving
+            * Examples include MX-5’s/Miata’s and most BMW’s
+         * For extremely front-heavy FR’s, the ballast can be used to increase weight at the rear of the car to bring its weight distribution closer to 50:50 (explained later)
+      * MR’s (mid engine rear wheel drive) and RR’s (rear engine rear wheel drive) are the most rear-heavy cars
+         * Rear wheel traction is generally exceptional as there’s more weight on top of the rear wheels
+         * Greater skill is required to drive these cars, as while they have massive cornering potential, they are also very sensitive and a small mistake can cause a spin-out
+         * As the rear is much heavier, the weight distribution can often be around 40:60 or higher
+         * If the car is too difficult to control, weight can be added to the front of the car for a more balanced weight distribution
+Buying Your First Car
+* Starting with Sunday Cup is slow due to low payouts
+* Your first car doesn’t necessarily have to be a good tuning platform
+   * Eg. Lancer Evo I - strongest starter car for 10k credits, but has very poor grip modifiers and is out-classed by later-gen Evo’s or Impreza’s that you can buy later on
+   * Focus instead on cars that don’t require you to invest heavily in upgrades to win events
+* The best starting cars are the ones that can enter many high-paying events early on
+   * Many manufacturer events have high payouts (eg. Civic Race and Suzuki K-Car paying 5k credits per race, NR-A Roadster Cup paying 25k total)
+   * Same for regional events (eg. Japanese Compact Car paying 25k total)
+* Can get up to 100,000 credits from a GT3 save
+   * Dodge Viper SRT-10
+      * Usable in FR, NA, Stars and Stripes, Supercar Festival
+   * Mazda RX-7 Spirit R Type A
+      * Usable in Japan Championship, FR, Turbo, Supercar Festival
+   * Subaru Impreza Sedan Spec C (GD)
+      * Usable in Japan Championship, 4WD, Turbo, Boxer Spirit
+      * Also the best car for dirt/snow thanks to exceptional traction
+      * With nitrous set to 100 power alongside wide gears, has absolutely ridiculous acceleration
+* Can import B and A licences from GT4P
+   * Sets them as passed with no test results - won’t get licence prize cars this way
+* Lupo 1.4 from B licence all bronzes is very weak with low power and traction
+   * Can still win Sunday Cup without upgrades for extra credits
+   * Lupo GTI and Cup Cars are better options for Lupo manufacturer event
+   * Better to sell it to afford upgrades or a stronger starting car
+* Buy a car with 10,000 starting credits or win a car from licences
+   * Mitsubishi Lancer Evo I
+      * Bought for 9,582 credits on week 1 in both PAL and NTSC-U
+      * Usable for 4WD, Lancer manufacturer race
+      * While it’s the strongest used car available on week 1, the Evo VI RS T.M.E. will appear for 12,990 (on weeks 5 and 6 on NTSC-U and week 12 on PAL) and has much better grip stats than the Evo I
+   * Suzuki Cappuccino
+      * Two options: ‘91 EA11R costs 5,102 credits, ‘95 EA21R costs 7,290 credits, both on week 1 in both PAL and NTSC-U
+         * EA11R is better on a budget for beating early events by spending as few credits as possible, but EA21R has more torque and weighs less, therefore having better acceleration
+         * EA21R will eventually appear for 5,102 credits once enough weeks have passed
+      * Doesn’t need any upgrades besides an oil change and all assists set to 0
+         * Buy racing flywheel or racing chip if you’re struggling
+         * Sports suspension will greatly improve grip (set height to 112 / 112, dampers to 2 / 2 and camber to 1.4 / 2.0)
+      * Lightweight K, Suzuki K-Car Cup 
+         * Reset line-up if Cappuccino is in pole (especially at Tsukuba)
+         * Use Ginetta G4 from Lightweight K in British Lightweight
+         * Use Concept-S2 from Suzuki K-Car in FF, Japanese Compact Car
+            * Also needed for Suzuki Concepts one-make, covered later
+            * Can also be used in Spider & Roadster (however the GSX-R/4 won from Suzuki Concepts is a much better option)
+   * Honda Civic Type R ‘97 
+      * Bought for 9,990 credits on week 1 in both PAL and NTSC-U
+      * Get B licence and sell Lupo to afford oil change and upgrades
+      * Usable for FF, Civic Race manufacturer race
+      * ‘97 has better grip stats than the ‘98
+      * For advice with buying and tuning a Civic, see this short
+   * Honda Civic SiR EG ‘93 / ‘95
+      * Newer EG’s have higher grip than older models
+      * Much better value than the Type R ‘97 when bought for less than 6k credits, but have less power and lower grip
+   * Mazda Kusabi 
+      * Obtained from B Licence All Silvers
+      * Usable for FF, Japanese Compact Car
+      * One of the best-gripping FF’s in the game
+   * Mazda MX-5 / Miata 1800 RS ‘00 
+      * Bought on week 4 for 11,640 credits in both PAL and NTSC-U
+      * Need to get B licence immediately and sell Lupo
+      * Usable for FR, Spider & Roadster, NR-A Roadster Cup manufacturer race
+      * Has a more balanced weight distribution and better grip than older Miata’s
+   * Chevrolet Camaro Z28 Coupe ‘97
+      * PAL only, bought for 12,055 credits on week 3
+      * Need to get B immediately and sell Lupo
+      * Usable for FR, NA, Camaro Meeting manufacturer race, Stars and Stripes
+      * Camaro SS is more expensive from Chevrolet dealership, but has fresh engine and rigidity along with slightly more power
+   * Subaru Impreza Sedan Ver.II ‘95
+      * Bought for 9,617 credits on weeks 4-6 (PAL) or weeks 5-10 (NTSC-U)
+      * Will be available if you get both the B and A licences at the start of the playthrough
+      * Usable for 4WD, Boxer Spirit, Stars of Pleiades manufacturer race
+      * Stronger than the Evo I as an initial starter car
+      * Impreza Ver.VI and Spec C have much better grip stats if you have credits saved up
+* Save up around 20,000 credits for your second car
+   * Same philosophy applies: look for cars that serve multiple niches, and can win without needing heavy tuning
+   * Highly recommend buying a Subaru Impreza
+      * Needed for Boxer Spirit, also usable in Japan Championship, 4WD, Turbo
+      * Ver.VI sedan or coupe from used dealership are the best value-for-money option
+      * Impreza Spec C from Subaru dealership is one of the best-gripping 4WD’s in the game and will be extremely useful later in the playthrough when you need to do dirt/snow events
+      * You can also win an Impreza rally car from Capri Rally Normal if you have an IB licence, which can enter Boxer Spirit when equipped with sports softs
+      * Most Impreza’s comes with free VCD adjustment - in Car Settings, adjust the Variable Center Diff. and move slider to lowest setting (explained later)
+* Do as many B licence races as you can before getting A licence
+   * All Beginner events and most Professional events can be beaten with B licence
+   * Many manufacturer and regional events also only need B licence
+   * The game becomes way too easy if you get the A licence early (explained later)
+Cost-Effective Handling Tuning
+* Rear wing (from GT Auto)
+   * Perhaps the most cost-effective upgrade in the game
+   * Allows you to raise downforce by 30 both sides
+      * Downforce greatly improves cornering grip and reduces braking distances, at the cost of slightly reduced top speed (barely noticeable)
+         * Front downforce increases front wheel grip, reducing understeer
+         * Rear downforce increases rear wheel grip, reducing oversteer
+      * Downforce has little-to-no effect on tyre wear
+         * If anything, it actually reduces it, as the car has more grip and skids less
+      * Should always be maxed out on at least one side of the car to improve handling
+         * FF’s and some 4WD’s benefit from low rear downforce (10 - 15)
+         * Lowering the front downforce reduces responsiveness and improves balance, useful for twitchy MR’s or RR’s
+      * Set it to minimum on Test Course events (eg. Like the Wind)
+      * Downforce heavily reduces A-spec points earned
+* Drivetrain upgrades
+   * The clutch, flywheel and driveshaft all affect two key variables: inertia and engine braking
+      * Inertia is the amount of energy needed for the engine to operate, depending on the weight of the flywheel and driveshaft (heavier = more inertia)
+         * Less inertia = better acceleration when launching and exiting corners
+         * The car will feel less sluggish at RPM’s where torque is low
+      * Engine braking is how quickly the car drops revs while not accelerating
+         * More engine braking = faster gear shifts, as the RPM needle will drop faster
+         * It also lets the car lose speed more easily while coasting, reducing mid-corner speed but also making the car easier to turn while braking and decelerating
+   * Contrary to what the game says, the car won’t lose speed on uphill sections with drivetrain upgrades, as long as the accelerator is held
+      * In real life, less inertia would cause a car’s acceleration to react more to elevation changes, but GT4 doesn’t simulate this
+   * See this table for a breakdown of how each drivetrain upgrade affects inertia and engine braking
+   * The racing flywheel is a top-priority upgrade, as it reduces inertia and increases engine braking at a very low price
+   * The clutch and driveshaft are less of a priority, as they don’t affect acceleration as much as power upgrades would
+   * The inertia reduction from drivetrain upgrades will also increase tyre wear, as the engine is delivering power more efficiently to the driving wheels
+      * In some very specific situations, it might be idea to skip drivetrain upgrades so the car is more tyre-efficient and easier to drive (eg. using the Shelby Cobra for 1000 Miles)
+      * High-powered FF’s also become easier to drive with stock flywheel and clutch, as they’ll be less likely to wheelspin on corner exit
+         * 1-way LSD is still highly recommended for reducing corner exit wheelspin
+* Sports suspension
+   * Offers a lot of customisation for a very low price
+      * Semi-racing suspension can be worth the extra credits on unresponsive and/or understeering cars due to spring rate adjustment
+      * Racing kit offers more adjustability, but is expensive and usually not needed for most road cars
+         * Some FR’s and MR’s have very soft stock springs, leading to extreme body roll and difficulty entering and exiting corners, and benefit from the semi-racing or racing kit
+         * Others have extremely stiff springs and/or low ride heights, leading to bumpy handling, also benefiting from more expensive kits
+         * Racing kit adjustment is explained later
+   * Stiffens the front and rear springs slightly (usually by around 10%, unable to see exact values unless you use external tools)
+   * Ride height
+      * Affects how low the car sits towards the ground, along with how much room the suspension has to travel over bumps
+      * Lower heights (usually down to around 100) will generally improve stability, turning response and grip while reducing body roll
+      * Setting height too low (usually below 90) can reduce grip and responsiveness, and make the car more sensitive to bumps
+      * Setting a bias affects the car’s center of gravity (CoG)
+         * Raise the front to make the car feel more sensitive, by moving the CoG towards the back to induce oversteer and improve rear wheel traction
+            * Best on 4WD’s and FR’s that understeer while entering corners
+         * Raise the rear to move the CoG towards the front to induce understeer and improve front wheel traction
+            * Best on MR’s and RR’s with stability issues while entering corners
+         * Setting too much of a bias can increase body roll on the raised side of the car, reducing stability and responsiveness
+            * Around 15 - 25mm of a bias is usually safe and won’t cause drastic side effects
+            * Going above 25mm can cause reduced stability when entering and exiting corners, as the car’s center of gravity rises and body roll is increased
+         * If raising the front height for an FF, make sure the car’s front wheel traction isn’t being crippled
+            * Raising the front by around 15mm should be safe
+   * Dampers / Shocks
+      * Setting the damper for each side sets both the bound and rebound for that side (eg. 2 front damper = 2 front bound, 2 front rebound)
+         * Bounds / rebounds are explained later
+      * Front dampers can usually be set to 2 unless the car feels particularly unstable (you can also use camber to fix balance issues instead)
+      * Soft rear dampers (2 - 3) will make the car feel less responsive and more sunken into the road, ideal for rear-heavy cars or cars with low rear grip
+      * Stiff rear dampers (4 - 6) will increase responsiveness, but will also make the car feel like it’s floating above the road, which can hurt stability
+      * Setting the dampers to 7 or above is generally unnecessary and will cause slippery handling and unpredictability over bumps
+      * 2 front dampers and 3 rear is a good baseline setting, then adjust the rear dampers until the car feels glued to the road without being unresponsive
+   * Camber
+      * Around 1.4 - 1.8 is usually the ‘peak effectiveness’ range for both sides
+      * Start with 1.4 / 1.4, then raise or lower depending on how the car feels
+      * Raise rear camber for oversteering RWD’s that lose grip easily mid-corner
+         * Setting it too high will induce understeer and reduce rear-wheel traction when exiting corners
+         * Rarely need more than 2.2 rear camber in most situations
+            * Consider buying and tuning an LSD instead if the car lacks grip mid-corner
+            * Rear camber is more useful on high-speed tracks for cars that lose grip easily around wider turns
+      * Raise front camber to improve braking/cornering stability
+         * Setting it too high will induce understeer and reduce responsiveness
+         * Many cars benefit from high front camber for extra corner entry/exit grip - consider using up to 3.0 if the car needs it
+* Weight reduction and ballast
+   * Reducing weight improves acceleration, braking distances and turning ability
+      * Body roll is affected by a hidden variable called “yaw” that reduces with each stage of weight reduction, that represents the car’s cornering inertia
+      * The yaw reduction can cause the car’s handling to feel floatier (especially noticeable with stage 3), and you may need to stiffen the car’s spring rates to compensate
+   * Weight reduction stage 1 is generally good and very effective for a low price
+   * Stage 2 and 3 are more expensive, less effective, and may affect car balance / cause wheelspin
+   * Use ballast to fix traction issues and/or alter the car’s CoG
+      * Set ballast balance to either -50 (front) or 50 (rear)
+         * Setting a heavy ballast at balance 0 can destroy the car’s weight balance if it was already front-heavy or rear-heavy
+      * Front ballast for FF’s for front wheel traction, and MR/RR’s for stability
+         * Consider raising the rear ride height for MR/RR’s instead so the car isn’t being made unnecessarily heavier; use the ballast as a last resort
+      * Rear ballast for other cars for rear wheel traction and/or easier turning (20kg+)
+         * Can also exaggerate a car’s body roll, useful for 4WD’s that feel very front-heavy and are difficult to swing into corners
+   * Often a good strategy to reduce weight with weight reduction, then add weight with ballast directly at the front or back to re-distribute the car’s weight balance
+      * eg. Corvette Z06 - buy weight reduction stages 1 and 2, then put 100kg+ at the rear to improve turning ability and rear-wheel traction
+      * Adding a ballast doesn’t affect yaw, meaning the car’s core turning ability is unaffected
+   * Using a ballast to adjust the car’s weight balance can affect tyre wear and whether it wears its front or rear tyres faster
+* Racing brakes have little to no effect on cars with sports tyres
+   * Upgrade tyres or add downforce to reduce braking distances instead
+   * For proper brake adjustment, buy the balance controller instead
+   * See this and this for racing brakes comparisons
+* Soft sports tyres
+   * Improves grip, traction and braking distances, reduces both understeer (front tyres) and oversteer (rear tyres)
+   * Most < 350hp cars don’t need them and run fine with mediums
+   * Best used on powerful RWD’s that need tyres to heat up fast
+   * Will wear out quickly on FF’s and 4WD’s due to extra front tyre wear
+      * Many 4WD’s benefit from mediums on front and softs on rear for balanced wear and more stable corner entries (then lower rear downforce to induce oversteer)
+* Clutch and driveshaft
+   * Minor acceleration increase, not a high priority unless going for maximum A-spec points
+* A general  ‘priority list’ for upgrades, starting with the most important
+   * Oil change
+   * Rear wing
+   * Weight reduction stage 1
+   * Racing flywheel
+   * Sports suspension (or semi-racing / racing if credits allow)
+   * Good value power upgrades (NA tuning, turbo, supercharger, SR or R muffler, computer, intercooler, NOS)
+   * Custom transmission
+      * Close or super-close gearboxes are also good on a budget for cars with extremely wide gears (i.e. most American sports cars) if driving in MT
+      * Will often need to be upgraded and tuned straight away to lengthen 1st and/or 2nd gear if the car was given power upgrades that add a huge amount of torque (eg. supercharger) or heavily narrow the power band (turbo stage 3 or 4), explained later
+   * Soft sports tyres
+      * Less of a priority for FF’s due to fast front tyre wear
+      * 4WD’s can use softs on rear and mediums on front for better grip, but still less of a priority than for RWD’s
+   * Custom LSD
+      * Prioritise the 1-way LSD for an FF instead, as it will greatly reduce corner exit wheelspin and won’t affect corner entry handling like the custom LSD does
+      * Some cars have open differentials and will urgently need an LSD upgrade if they wheelspin excessively out of corners
+   * Weight reduction stage 2
+   * Port polish and/or engine balancing
+   * Triple clutch (and driveshaft if FR / 4WD)
+   * Rigidity refresh
+      * Less of a priority for FF’s and 4WD’s, more of a priority for powerful RWD’s with 1,000km+ mileages
+   * Brake balance controller
+   * Weight reduction stage 3
+Power Upgrades & The Power Band
+* Torque is a car’s ‘strength’ and how much force the car has available to use, horsepower (hp) is the car’s ‘speed’ and how quickly it can use this force to move the car
+* Torque is important for launching the car, while horsepower is important for acceleration and reaching high speeds.
+* Torque and horsepower are linked - a car that can produce high torque at high RPM’s will have high horsepower
+* Usually, the heavier the car, the more torque it will have, while lighter cars will have less torque but at higher RPM’s
+   * A bulldozer needs a lot of torque at low-RPM’s to move heavy objects - top speed is not important
+   * A lightweight race car will have much less torque, but can produce it at higher RPM’s, allowing it to reach very high speeds  
+* Horsepower has more of an effect on acceleration than torque (applies to most GT games, except GT1)
+* Peak torque and horsepower can be found in car spec sheet, in garage or dealership
+* Region between two peaks is the ‘power band’ - RPM range where engine runs at peak performance
+* Can view power band in more detail via engine curve chart (press Start in car settings menu)
+* Flat power peak = better acceleration at mid-RPM’s
+* More torque at lower RPM’s = easier to launch or exit corners while keeping the car in a higher gear
+* Turbos (particularly stages 3 and 4) will reduce mid-RPM torque and move hp peak to higher RPM, reducing mid-RPM acceleration
+   * Original turbo from Tuning Village has higher mid-RPM torque than stage 4 turbo, at little-to-no cost of peak power
+* NA tuning has slight effect on power curve, usually slightly increasing low-RPM torque
+* Supercharger creates very flat power peak with decently high hp
+   * Supercharged cars can’t enter either NA or Turbo events
+   * The extra mid-RPM torque can cause wheelspin or traction issues if not careful
+* All other power upgrades do not affect the shape of the torque and power peaks
+   * Can often be better to buy intercoolers and mufflers instead of turbos to preserve mid-RPM torque
+* Some cars had misleading redlines and produce peak power before or after redline
+   * eg. Cappuccino ‘91, 6500 RPM hp peak (with sharp fall-off at high-RPM’s) vs. 8500 RPM redline
+   * Need to gear up earlier using manual for best acceleration
+      * Try to gear up slightly after the hp peak - around 6750 RPM for the Cappuccino
+* Nitrous (or NOS)
+   * Useful on cars with poor corner exit traction (especially FF’s)
+      * Exit the corner, gear up and use NOS to prevent wheelspin
+   * Set power depending on drivetrain
+      * Too high power (on FF’s particularly) can cause wheelspin
+   * Set TCS to 0 so boost isn’t throttled
+The Mid-Game
+* Game becomes unbalanced once you earn A licence
+   * Special Condition events award valuable prize cars
+      * Can be beaten with 250hp+ 4WD (eg. Lancer or Impreza)
+      * Can repeat events to earn prize cars again
+      * RSC Rally Raid from Capri Rally Easy for 265,624 credits
+         * One of the easiest and fastest way to grind credits
+         * RSC can also be used for Hard dirt events (the Impreza’s are better choices for snow) - see Other Tunes
+      * No tyre wear or restrictions, so use super soft racing tyres for best grip
+         * Also works on Tsukuba Wet
+* ‘Chain’ events to save money
+   * Example route
+      * Buy Audi A3 3.2 quattro
+         * Buy racing flywheel and sports suspension (set height to 100, set dampers to 8 / 4, set camber to 1.8 / 1.8)
+      * -> A3 Cup
+      * -> Schwarzwald Liga A, get M3 GTR Race Car
+         * Raise height to 100 / 100 and rear camber to 1.4 or higher
+      * -> 'M' Club, get M3 GTR
+         * Buy racing flywheel, sports suspension (raise height, stiffen rear dampers, add camber), and weight reduction stage 1
+            * Optional: buy small power upgrades (computer, muffler) and/or rear wing for 30 / 30 downforce
+         * Can later be used in Supercar Festival (watch out for tyre wear with sports softs)
+      * -> Schwarzwald Liga B, get 190 E Evo II race car
+         * Raise height and rear camber
+      * -> Legend of Silver Arrow, get CLK Touring Car
+      * -> DTM, get CLK GTR
+         * Need IA licence (or use B-spec)
+         * Repeat DTM with B-spec to grind credits
+      * -> Get back into A3, enter Euro Hot Hatch League
+         * Slightly more difficult than prior events, so buy upgrades to make it easier (computer, muffler, rear wing etc.)
+Tricky Manufacturer Events
+* Speedster Trophy
+   * Use NA Speedster instead of the turbo model
+      * Lighter, wider power band, better grip balance
+   * 30 / 30 downforce and hard racing tyres is better than all-out power
+   * Drive in manual, launch in 2nd gear
+      * Redline is well before the car’s peak power, so gear up as late as possible
+   * Apply light front ballast (30-40kg) for better stability 
+      * Buying a custom LSD, decreasing LSD Acceleration and increasing LSD Deceleration will have the same effect without making the car heavier
+   * Use NOS on straights to keep up with the AI
+   * See example tune
+* 206 Cup
+   * Can be easily beaten with the 206 Rally Car
+   * All 206 models can be tuned to win
+      * 206 RC needs fewer power upgrades and has wider tyres and less chassis resistance, but has a narrower power band
+      * 206 S16 is cheaper and comes with an LSD stock, but needs more upgrades to be competitive
+   * Max out front downforce for improved cornering, and set rear to around 12 
+   * Keep power around 225hp or less
+   * Use hard racing tyres
+   * Two ways to prevent wheelspin
+      * Buy a 1-way LSD to prevent wheelspin over bumps and exiting corners (the 206 RC’s stock LSD is set to 0 / 0 / 0)
+      * Apply a front ballast (~80kg at -50 balance) to improve front traction
+   * See example tune
+* Suzuki Concepts
+   * Need to win the Concept-S2 from Suzuki K-Car Cup
+   * Concept-S2 doesn’t need power or weight upgrades to win
+   * See example tune
+* Renault Alpine Cup
+   * Need to win the Alpine A310 from George V Easy to enter
+   * Buy a rear wing and set downforce to 0 / 30 
+B-Spec        
+* Entering races in B-spec has many advantages
+   * An AI driver does all the work for you
+   * Races can be sped up to 3x speed, allowing you to clear long races like endurances quickly
+   * B-spec bypasses licence requirements
+* However, a fresh B-spec driver has poor driving skill
+   * Struggles to overtake, even with a power advantage
+   * Will often make mistakes when set to paces 4 or 5
+* Your B-spec driver will improve the more it drives
+* Much research has gone into how B-spec skill points work
+   * Innovated by Orion_SR and ‘the Japanese author’ (see blog here)
+* Four groups (A through D), eight sub-groups (A1, A2, B1, B2 etc.)
+   * See which sub-class each stock prize car falls into here
+* 70,000 ‘floating points’ (100 machine, 70 course, 70 battle) from driving each sub-group on any track
+* 30,000 ‘track points’ (30 course, 30 battle) from driving each group on every track (excl. special condition tracks, Test Course and Suzuka West)
+* Get floating points by doing Family Cups on Nürburgring (difficulty in brackets)
+   * General tips:
+      * Win the Impreza Rally Car Prototype from Capri Rally Normal, and Fairlady Z LM / 350Z Concept LM from Japan Championship
+      * Do not change the oil for any of these cars
+      * Set pace to 1 and enable overtake
+      * Make sure it’s always attempting overtakes (more likely to earn points)
+      * Increase pace temporarily if there’s a large gap to the next position
+      * Bonus points awarded if driver finishes 1st (but 2nd or lower is still okay)
+      * Check the status screen after each race and check to see if the skills stopped increasing
+      * May take up to 6 Family Cups to get all floating points
+   * A1: Micra (-2 for first race, 0 for following races)
+   * A2: Miata RS ‘04 (-2)
+   * B1: Miata RS ‘04 + supercharger + medium racing tyres (-4)
+   * B2: Miata RS ‘04 + turbo stage 3, R muffler, computer, triple clutch, R flywheel, driveshaft + medium racing tyres (-4)
+   * C1: Impreza Rally Car Prototype + turbo stage 3 + medium racing tyres [use hards on PAL] (-6 for first race, -4 for following races)
+   * C2: Impreza Rally Car Prototype + turbo stage 4 + medium racing tyres [use hards on PAL] (-6)
+   * D1: Fairlady Z LM  [PAL / NTSC-J] / 350Z Concept LM [NTSC-U] (-10)
+   * D2: Fairlady Z LM + turbo stage 3 [PAL / NTSC-J] / 350Z Concept LM + turbo stage 4 [NTSC-U] (-10)
+* Do a Family Cup at all other tracks (excl. Suzuka West and special condition tracks) with one car from each group for track points
+   * Use A2, B1, C1 and D1
+   * Super Speedway is troublesome and may not award all points in one Family Cup
+* See full route here 
+* Keep your driver at pace 3 most of the time to prevent mistakes
+   * Especially important for technical tracks like Opera Paris
+* General B-spec tuning tips
+   * To preserve tyres and fuel, you can extend the gearbox using the gear trick so 1st and/or 2nd gear is very long, forcing B-spec to exit corners in low-RPMs
+   * Increasing LSD initial is an effective way to reduce driver mistakes if B-spec keeps going off-track
+Advanced Tuning
+* Important to test the car’s setting on multiple track types
+   * Nürburgring is fast and bumpy and will tests the car’s springs, ride height and dampers
+   * Tsukuba is flat with sharp turns and will test the car’s cornering ability and stability
+   * Motorland is a mix of both styles, with bumpy roads and sharp cornering sections
+   * Learn to drive these tracks, or pick a track that you’re familiar with that you can drive consistently on
+   * Watch the replay after testing and focus on the car’s handling behaviour
+* Also important to be able to recognize and distinguish driver error from unpredictable handling
+   * Tuning can fix many issues a car might have, but nothing can replace basic driving technique and an understanding of car physics and weight transfer
+   * If the car understeered when entering a corner, it’s up to you to figure out if the car is too stiff, or if it was your own fault due to braking in too late and being unable to turn in 
+   * Likewise, if the car oversteers on corner exit, either the car has traction issues that need to be fixed, or you floored it too early and the car lost control
+   * “A bad workman blames his tools” - know when to take responsibility
+   * Constantly making driving mistakes will slow down the tuning process greatly as you won’t be able to properly analyse the car’s handling - learn to drive consistently, take some time to learn the car’s quirks, and understand how you want the car to react to your inputs
+* Racing suspension
+   * Many settings were already covered in sports kit section
+   * Spring rates
+      * Allows you to control how much body roll the car has, while also affecting the car’s cornering stability and how it reacts to bumps
+         * Body roll is caused by the car’s weight moving from side to side while turning
+            * Watch a replay of a car with soft springs and see how the car’s body leans from side to side as it turns, as well as forward and back as the car brakes and accelerates
+            * If the car swings heavily while turning and trying to counter-steer causes stability loss, the car has too much body roll and its springs / stabilisers need to be stiffened
+               * Can also be caused by weight balance issues (eg. too much ballast at the rear of the car causing extra sway), so reduce weight at the rear, add weight to the front, or raise the rear height if needed
+               * A custom LSD with a high Initial or Deceleration value can also be used to improve balance if the car loses stability as you let go of the throttle
+         * Less powerful cars and FWD’s will drive fine with soft springs and heavy body roll, but more powerful cars can lose stability easily as the car’s weight moves around
+            * Extremely rear-heavy cars may need stiff springs to eliminate as much body roll as possible
+            * You can’t flip your car over in GT4, so there’s no real risk that comes with body roll except for instability while turning
+         * Use the stabilisers in conjunction with springs to control the car’s body roll
+            * If the springs are already up to 8.0 either side and the car still has too much body roll, raise the front stabiliser to 5 - 6 and the rear stabiliser to 6 - 7
+            * If the issue still exists, use the ballast to place weight at the front of the car to balance it, or raise the rear height to move the car’s CoG forward
+      * Increasing both sides reduces body roll and makes the car feel more direct and sturdy
+         * Front springs have a more direct relation with how responsive the car feels
+      * Reducing both sides increases body roll and reduces responsiveness
+         * Extremely soft springs can allow the car to turn more easily, especially FF’s and 4WD’s, if they’re stable enough to handle it
+      * For RWD’s, stiffen the springs to the point where the car feels controllable in cornering sections, but doesn’t ‘lock up’ or feel difficult to turn as the car moves from corner to corner
+         * Between 5.2 and 8.0 both sides (alongside 6 stabilisers) will usually give just enough body roll so the car doesn’t feel too stiff, but also won’t lose stability mid-turn
+      * Very stiff strings (usually above 8.0, but especially around 17.0+) will make the car feel bumpy and may cause loss of grip on tracks like Nürburgring or Opera Paris
+         * Wheelspin will be more likely on powerful cars as the car drives over bumps
+         * Listen to the car’s engine while driving over curbs and bumps and soften the springs and/or dampers if the car has a strong reaction
+         * Stiff springs may feel better on smaller technical tracks, but the car will feel very unstable at high speeds on tracks like Nürburgring or Sarthe
+      * Stiff front springs will make the car feel more responsive to turn inputs, but can cause the rear of the car to feel slippery at high speeds while also reducing oversteer into corners
+      * Stiff rear springs will make the car feel more stable through corners (especially rear-heavy MRs and RRs), but can induce a general feeling of understeer due to lack of weight transfer and make the car overreact to bumps
+   * Damper bounds/rebounds
+      * Bounds and rebounds are affected by the car’s weight transfer while braking (weight moves forward) and acceleration (weight moves back)
+         * Corner entry (braking) = front bound + rear rebound
+         * Corner exit (accelerating) = rear bound + front rebound
+      * Set the bounds softer than the rebounds to make the car easier to turn
+      * Set the rebounds softer than the bounds for reduced responsiveness for improved stability
+      * Stiffening the rear rebound in particular will increase responsiveness, especially over bumps
+      * Watch out for wheelspin over bumps or slippery handling caused by overly stiff dampers
+   * Camber
+      * Can set up to 12 degrees with the racing kit
+         * Usually not needed; going above 4.5 either side will hurt the car’s handling and traction
+      * Try to increase grip while avoiding loss of responsiveness, reduced braking distances or loss of straight line traction
+         * Front camber can usually be raised high without adverse effects on FR’s, MR’s or RR’s that need braking stability
+         * Raise the front camber above 2.5 if the car is extremely unstable while braking and entering corners
+            * Very important for snow (4.0+ recommended)
+         * Around 1.4 - 2.4 should be as much as most cars will need
+      * Cars with racing tyres usually benefit more from higher camber, as the extra tyre grip causes a higher likelihood of snap oversteer while entering corners
+   * Toe
+      * Toe can fix handling issues, but will heavily reduce straight-line traction and acceleration, and also increase tyre wear
+         * Toe-out (negative) makes the car easier to turn
+         * Toe-in (positive) improves stability mid-corner and in a straight line
+      * Only add toe as a last resort, as the costs often outweigh the benefits
+         * Adjust ride height, camber, downforce or the ballast to fix stability issues instead
+   * Stabilisers
+      * Limits the car’s body roll / left-and-right weight transfer without heavily affecting turn radius
+      * Stiff stabilisers makes the car easier to control while manoeuvring from one corner to another
+      * Soft stabilisers can allow the car to make swift sudden movements more easily
+      * Set the front softer than the rear to improve turning response
+      * If the rear stabiliser is too stiff (most noticeable when set to 7), the car can feel disconnected from the road over bumpy surfaces
+      * FF’s and 4WD’s prefer soft stabilisers (2 - 4 front and rear) while FR’s, MR’s and RR’s prefer stiff stabilisers (3 - 6 front, 5 - 7 rear)
+      * Often best to set the stabilisers high on both sides, as this allows for more aggressive spring rate settings
+* Original suspension (from Tuning Village)
+   * Offers stiffer springs and lower ride heights than the racing kit
+      * Can be useful for setting extreme ride height biases while keeping the car low to the ground
+   * Can’t adjust the damper bounds and rebounds
+   * The racing kit is usually the better option for in-depth tuning
+* Limited-slip differential (LSD)
+   * Applied to the front axle (FF’s), the rear axle (FR’s, MR’s and RR’s) or both (4WD’s)
+   * Balances the car, reduces wheelspin and improves stability by preventing one wheel from spinning faster than the opposite wheel
+      * Achieves a similar result to ride height/ballast adjustment, without affecting CoG or increasing the car’s weight
+   * Very useful on RWD’s that require harder tyres on rear, as the LSD can prevent loss of grip
+   * Can be adjusted for acceleration, deceleration or both
+   * Will cause understeer and make the car more difficult to turn if set too high
+      * A car with an LSD set to 5 / 5 / 5 will always be more stable than a car without one, at little cost to turning ability (except in rare cases eg. Skyline GT-R’s)
+   * The custom LSD is the best option, as adjustment is important to fine-tune and stabilise the car without inducing understeer
+      * The 1-way LSD (7 initial, 35 accel, 0 decel) can work well on powerful FF’s on a budget, but may cause heavy understeer if the car’s suspension is too stiff
+   * Custom LSD settings
+      * Initial Torque
+         * Determines the overall severity of the LSD’s effect (both while accelerating and decelerating)
+         * Raising it will make that side of the car feel more ‘planted’ while turning
+         * 10 works well in most cases where only a light effect is needed
+         * Raising it above 10 can make the car difficult to rotate and cause unwanted understeer when accelerating / decelerating
+            * Eg. if Acceleration is 60 and Deceleration is 5, raising Initial will also strengthen Deceleration and cause understeer entering corners
+         * Between 25 - 35 can work well for RWD’s that tend to slide very easily
+         * Some cars with extreme balance issues may need max Initial 
+      * Acceleration
+         * Determines how severely the LSD will activate while accelerating and exiting corners, preventing wheelspin when the car turns or drives over uneven roads
+         * Setting it too high will cause understeer while accelerating, as the wheels have less freedom of movement
+         * Keep this at 40 or higher for FR’s with corner exit instability
+         * Set to 10 or lower for MR’s and RR’s that have good corner exit traction
+      * Deceleration
+         * Determines how severely the LSD will activate while decelerating, braking and entering corners
+         * Setting it too high will cause understeer while decelerating or braking, as the wheels have less freedom of movement
+         * Keep this at 40 or higher for MR’s and RR’s that lose stability while entering corners
+         * Set to 10 or lower for FR’s and FF’s to help them turn into corners easily
+   * LSD on FF’s causes extra understeer due to it affecting the front wheels
+      * Adjust LSD Acceleration carefully for FF’s to decrease wheelspin without increasing understeer
+      * Consider going for a 1-way LSD instead so corner entry handling isn’t affected
+   * LSD adjustment for 4WD’s works differently
+      * Set the front to 5 / 5 / 5 to prevent the LSD from causing understeer while turning (except on dirt/snow)
+      * Only adjust the rear LSD to fix balance issues
+         * Many 4WD’s will want a light Acceleration and medium Deceleration, especially if the ride height or ballast is making the car rear-heavy
+      * LSD adjustment can be useful to fix imbalance caused by very soft springs and heavy body roll
+      * Don’t equip the LSD on Skyline GT-R’s - causes understeer regardless of settings due to them having stock open front diffs
+* VCD controller
+   * Lets you move a 4WD’s torque allocation from front to rear
+      * Can make many 4WD’s easier to turn when set to 10
+   * Also converts many 4WD’s into a ‘generic’ 4WD
+      * Equipping one on a TT 1.8t quattro removes all wheelspin as it becomes a proper 4WD
+      * Equipping one on a Skyline GT-R will make it understeer, as its ATTESA AWD system is replaced with a generic one
+   * Subaru Impreza’s come with a basic VCD controller for free
+   * Does not increase inertia / reduce acceleration like it did in GT3
+* Gear setup
+   * Crucial for improving acceleration and top speed, especially after equipping power upgrades that narrow down the power band
+   * Arranging gears individually gives much better results than using the Auto setup slider
+      * 1st gear is usually way too fast, causing wheelspin on launch even with throttle control
+      * The RPM drop between 1st -> 2nd gear and 2nd -> 3rd gear is often very large, reducing acceleration in cars with narrow power bands
+         * While this does result in smaller RPM drops in higher gears, the large drop from 2nd to 3rd is often detrimental on tracks with plenty of slow corners
+   * Each gear is represented by a ratio, alongside a final gear ratio that defines the length of the entire gearbox
+      * The larger the ratio, the more torque that is delivered to the active wheels
+      * Smaller ratios deliver less torque, but allow the car to run at high speeds
+   * Two main ways to set up gears, depending on a car’s power band
+      * Close gears (small RPM drops) for narrow power bands
+         * Slow 1st gear, fast 4th and 5th gear
+      * Wide gears (large RPM drops) for wide power bands
+         * Fast 1st gear, slow 4th and 5th gear
+      * See gear patterns here
+      * The pattern works for both 5-speed and 6-speeds
+   * Can occasionally be useful to deviate from patterns
+      * A slow 2nd gear (ie. a larger RPM drop between 1st -> 2nd) can perform well in cars with very narrow power bands that need a fast 1st gear for launching
+         * While acceleration out of sharp corners is sacrificed slightly, there are many benefits in terms of handling and acceleration at high speeds
+            * Corner exit stability is improved while the car is kept in 2nd gear, as it will have less torque on corner exit
+            * Allows you to make even closer gears than normal from 3rd through 6th gear, to keep the car in the power band as often as possible
+   * Make sure 1st gear launches the car without stalling
+      * A tiny bit of wheelspin on launch is okay, as long as you can half-throttle or let go of the accelerator and the car regains grip immediately
+      * Test the car’s launch in a race with tyre wear enabled, as it won’t have cold tyres in a machine test
+   * Use the final to make all the gears longer or shorter
+      * Using the Auto setup slider will reset all gears and force you to re-do the pattern again, so avoid touching it
+      * If you accidentally enter the Auto setup slider adjustment, don’t press triangle, press X and the gears won’t change
+   * The ‘gear trick’ gives the best gear ratios for close or wide gears
+      * Step 1: set the final gear all the way to the right
+      * Step 2: set Auto to 1 (close gears) or 25 (wide gears)
+      * Step 3: move the final gear back to the left
+      * Step 4: arrange the gears in the close or wide pattern
+      * Step 5: test the car and adjust the final gear until the car launches smoothly and has enough top speed
+      * Do not touch the Auto setup slider after this or you’ll need to re-do the trick
+      * If 1st gear is too short, even with the final gear moved all the way left, re-do the trick, but with a higher Auto
+* Brake balance
+   * Can improve braking effectiveness, up to a point
+   * Setting the balance too strong will activate ABS, reducing brake effectiveness
+   * Make very slight adjustments (most cars don’t need to go above 6-8 either side)
+      * Test the car’s brakes on Test Course and listen for a loud squibbing sound (ABS activating) while hard braking and reduce if necessary
+   * Setting a bias affects the car’s ability to turn and rotate while braking
+      * Front bias increases stability and reduces rotation
+      * Rear bias increases rotation and may cause instability
+   * Has little-to-no effect on tyre wear
+      * Avoid braking while turning to protect your car’s tyres
+* Find a tuning routine that works for you
+   * Gear setup, ride height and ballast placement should be done early on before making big changes to springs, dampers, camber and LSD
+      * Ensure that 1st gear launches the car properly, and that the car can exit hairpins smoothly in 1st or 2nd gear
+      * Adjust the ballast and ride height in conjunction until the car’s weight balance feels fine when entering and exiting corners
+         * The ballast has a stronger effect on body roll, traction and tyre wear than ride height
+   * Start with spring rates around 6.0, damper bounds to 2 and rebounds to 5, then adjust based on how loose or rigid the car feels
+      * Soften the springs in steps of 0.5 if the car feels too stiff and unwilling to rotate
+      * Soften the rear rebound if the car feels too springy and responsive
+   * Keep the rear camber low, but don’t be afraid to use as much front camber as the car needs to stay glued to the road
+   * Make small adjustments, test it around the track, then fine-tune
+      * Pay attention to body roll, lift-off oversteer, wheelspin, how much grip and speed the car loses as you enter corners, whether the car loses balance or locks up as you brake into corners
+   * Quicker tunes are often better tunes (once you have a basic idea of starting points)
+* Diagnose and fix problems
+   * Car loses balance entering corners
+      * Stiffen the springs on both sides (if either side is below 5.0)
+      * Stiffen the front springs
+      * Soften the rear springs
+      * Raise the rear height
+      * Stiffen the front damper bound
+      * Loosen the rear damper rebound
+      * Raise the front camber
+      * Raise the rear camber
+      * Lower the rear brake strength
+      * Increase the stabilisers on both sides
+      * Raise the LSD Initial and/or Deceleration
+      * Apply a ballast at the front of the car (-50 balance)
+      * Lower the front downforce
+      * Raise the rear downforce
+   * Car loses balance exiting corners
+      * Stiffen the springs on both sides (if either side is below 5.0)
+      * Stiffen the front springs
+      * Soften the rear springs
+      * Stiffen the rear damper bound
+      * Soften the front damper rebound
+      * Raise the front camber
+      * Lower the rear camber
+      * Raise the LSD Initial and/or Acceleration
+      * Lower the final gear
+      * Apply a ballast on top of the active wheels (-50 for FWD’s, 50 for RWD’s)
+      * Raise the rear downforce
+      * Remove power upgrades
+   * Car doesn’t rotate enough and has poor turning ability
+      * Soften the front springs
+      * Raise the front height
+      * Soften the damper bounds
+      * Stiffen the damper rebounds
+      * Lower the front camber
+      * Soften the rear stabiliser
+      * Lower the LSD Initial
+      * Lower the LSD Acceleration (if car understeers while accelerating) or Deceleration (if car understeers while entering corners)
+      * Apply a ballast at the rear of the car (50 balance)
+      * Raise the front downforce
+      * Lower the rear downforce
+   * Car loses grip over bumps
+      * Soften the springs on both sides
+      * Raise the height on both sides
+      * Soften the damper bounds and rebounds
+      * Raise the LSD Initial and/or LSD Acceleration (if while accelerating) or Deceleration (if while braking or coasting)
+      * Lower the final gear
+      * Apply a ballast on top of the active wheels (-50 for FWD’s, 50 for RWD’s)
+* Tuning tips specific to each drivetrain
+   * FF
+      * Springs can usually be kept soft on both sides for easier turning (2.5 - 4.5)
+      * Avoid setting the rear springs too stiff, or the car will lose grip easily on corner entry
+      * Stiffening the front springs can increase responsiveness, to a point
+      * Setting the front height 10 - 15 higher than the rear can improve turning at the slight cost of front wheel traction
+      * Dampers can also be kept quite soft (2 - 3 bounds, 2 - 5 rebounds)
+      * Stabilisers can be set to 2 / 2 as a starting point, raising the rear if the car loses balance entering corners
+      * Start with 1.4 camber both sides, only raising it as a last resort if the car has poor grip mid-corner
+      * For high-powered FF’s, use a ballast at -50 balance to improve traction exiting corners, though make sure the car doesn’t understeer while accelerating on wide turns
+      * Go for the 1-way LSD (7 initial, 35 accel, 0 decel) to prevent wheelspin while the car is turning and accelerating, without affecting corner entry
+      * Consider using NOS instead of power upgrades so the car maintains traction exiting corners
+   * FR
+      * Springs can usually be kept at a medium stiffness on both sides (5.2 - 8.2)
+      * Set soft rear springs to reduce understeer and allow the car to roll more easily, or stiff rear springs to improve stability and reduce power oversteer
+      * For particularly front-heavy FRs or cars with high rear grip, stiff front springs and soft rear springs can provide both high responsiveness and easy rotation
+      * Set the rear height to as close to 100 as possible for reduced sensitivity to bumps
+      * Start by setting the front height the same as the rear, then raise in increments of 5 if the car feels too front-heavy and understeers while entering corners
+      * Start with 1.4 camber both sides, raising the front for corner entry stability, or the rear for better grip mid-corner both while decelerating and accelerating
+      * Balance the front camber and front springs so the car doesn’t have too much body roll and can enter and exit corners smoothly without understeering
+      * Avoid setting the rear camber too high, or straight line traction will be lost (rarely need to go higher than 2.2)
+      * Start with 6 / 7 stabilisers, lowering the front if the car feels too front-heavy
+      * A ballast at 50 balance can improve traction and make the car easier to turn by moving the car’s weight balance towards the back, but can amplify body roll and cause instability
+      * Find the right ballast weight and auto setting/final gear with the gear trick so the car launches and exits corners smoothly
+      * Most high-powered FR’s need 60 LSD Acceleration for corner exit stability and protection from wheelspin while turning and going over bumps, and potentially 30-60 Initial Torque also if the car still struggles with wheelspin
+      * Start with 5 LSD Deceleration, then raise in increments of 5 if the rear of the car loses balance easily entering corners
+      * Running the same tyre compound on front and rear is usually ideal
+   * MR / RR
+      * Similar to FR, but more careful adjustments needed due to rear-heaviness making the car more sensitive
+      * Front downforce will often need to be lowered significantly to prevent instability while turning (by 10 or more)
+      * Some lightweight MR’s need softer springs for better stability on bumpy tracks (under 7.0)
+      * Front camber is more important here for improving corner entry and braking stability, but start with 1.4 anyway
+      * Softening the rear damper rebound can help numb the car’s responsiveness
+      * Can raise either the front or rear height depending on how much oversteer or understeer the car needs
+      * LSD Deceleration often needs to be raised to 40 - 60 to prevent loss of grip entering corners
+      * LSD Acceleration can be lowered to 20 or lower, depending on how much wheelspin the car experiences over bumps
+      * Many will need a small ballast at -50 balance to move the car’s weight balance forward for better stability while braking and entering corners
+      * MR’s / RR’s have better rear wheel traction than FR’s, so a shorter 1st gear/final is needed for a fast launch
+      * If it’s a 5-speed, make sure the car has enough top speed with the gear trick and 1 auto setup, and re-do the trick with a higher auto setup if not
+      * Rear tyres will often wear quickly, so check tyre wear, pick the right tyres and tune around them
+   * 4WD
+      * Arguably the most complex drivetrain to tune, as trying to reduce understeer often has consequences
+      * Tuning will depend on the car’s AWD system: a Skyline GT-R with ATTESA AWD system would be tuned similarly to an FR, rather than a traditional 4WD like a Lancer Evo
+      * Keep the springs soft on both sides (3.5 - 6.0), but not too soft or the body roll will be too much to handle entering corners
+      * Like for an FF, avoid setting the rear springs too stiff to prevent corner entry oversteer
+      * Moving the car’s weight balance towards the rear (raising front height or applying ballast at 50 balance), along with reducing rear downforce, can improve turning, but will also increase the risk of snap oversteer entering corners
+      * On tarmac, set all front LSD settings to 5, then use the rear LSD to fix wheelspin and instability issues like for an FR or MR
+      * Rear LSD Deceleration will often be need to set to 40 - 60 for corner entry stability, and potentially a rear Initial Torque above 10 also
+      * Test how the car reacts to braking and turning, then raise the front springs, front camber, rear downforce and LSD Deceleration until it doesn’t fully lose grip
+      * As many 4WD’s are front-heavy and therefore wear their front tyres faster (especially while turning and accelerating), softer tyres can be placed on rear for better mid-corner grip
+      * Set the VCD controller to 10 for better turning, but make sure the car has traction exiting corners and raise the rear LSD Acceleration if not
+      * Avoid buying the LSD and VCD controller for Skyline GT-R’s on tarmac
+* Try to have a goal in mind when tuning your car
+   * Eg. tuning a car for Supercar Festival, entry requirement is a production car with 493hp or more
+      * Each race is 6-8 laps long (the Infineon race being particularly long with 6 laps that take 1:30 - 1:40 each) and only sports tyres are allowed
+         * Most cars will want sports softs on front and rear for the best grip, but many will wear through them by lap 5 or 6 on Infineon and therefore need harder tyres
+         * On RWD’s, better to wear the front tyres before the rear, as understeer is easier to deal with than loss of rear wheel traction
+      * Midfield race has a launch start, which means 1st gear needs to give the car a good launch
+         * However, as the race is 6 laps long, it may be okay to sacrifice the launch if the car can catch up and make up for the time loss as the race goes on
+      * A surprising majority of cars that can be tuned to 500hp+ are capable of beating Supercar Festival with proper tuning and clean driving
+      * While more power = faster on straights, most cars become much more difficult to tune and drive in slow cornering sections with 600hp+
+         * This is made especially worse by the sports tyres restriction, as many cars will lack traction even with sports softs
+         * Setting TCS to 1 or higher will often fix these issues, but it’s more satisfying to tune the car so it drives well without any assists
+      * Better to stay in the 493-600hp region to keep the car balanced and to prevent excess oversteer when exiting corners
+      * As many cars will have narrow power bands following power upgrades, gear setup will play a huge role in how the car launches and accelerates
+         * If the car has a supercharger, it may need an extremely long 1st gear due to the bump in mid-RPM torque causing wheelspin
+         * Some cars may need the gear trick to be applied with an Auto of 2 or 3 if 1st gear is still too short with the final gear moved all the way left
+         * Be sure to note the RPM’s where the peak torque and horsepower are, and use them alongside the engine curve chart to decide which RPM to gear up at for best acceleration
+      * Many cars will need more weight at the rear to accommodate the extra power being delivered to the rear wheels
+         * This will then affect the car’s weight balance while turning, which will require the springs, stabilisers and LSD to be re-tuned
+         * May also affect the car’s rear tyre wear, potentially requiring a switch to medium tyres on rear
+         * Many front-heavy FR’s benefit from having a heavy rear ballast, as it allows the car to pivot more easily
+         * Raising the front height will give the same effect, as the car’s CoG is moved closer to the rear wheels
+      * If using a used car, make sure to buy the rigidity refresh, or the car will be at an extreme risk of spinning out
+      * Rear wings are allowed, and 30 / 30 downforce will give the car much more grip
+      * Less power, less downforce or more weight might be desired if seeking A-spec points, or if you just want more of a challenge
+   * If tuning for general purposes, try to find a good ‘benchmark’ race or event to test the car in, either a regular event or a Family Cup at a track of your choice
+Dirt & Snow
+For dirt setups optimised for Grand Canyon Hard, check out Gran Turismo 4: Six Rally Builds You Should Try
+
+
+For an explanation of GT4 snow tuning, how grip modifiers work, and how to beat Ice Arena Hard, check out Gran Turismo 4: How To Conquer Ice Arena
+
+
+* Easy and Normal events are quite easy and can be won with almost any rally car
+* Hard events are much more difficult, especially Grand Canyon and Ice Arena
+   * AI drives very cleanly, rarely making mistakes
+   * Roads are narrow and don’t permit overtaking
+   * Making light contact with the AI, or bumping the front of the car against walls, causes a 5 second penalty that slows your car down
+      * Sometimes the AI can bump into you and give you a penalty, even though you did nothing wrong
+      * Make sure the rear of the car hits off walls instead to prevent penalties
+      * Wallrides don’t cause penalties if done ‘correctly’
+* Most rally cars, especially with stock setups, have poor traction and cornering grip
+   * Dampers and stabilisers are too stiff at stock settings, reducing manoeuvrability and causing loss of grip over bumps
+   * Front and rear camber are way too low, reducing mid-corner grip
+   * 1st and 2nd gear are usually way too short, causing wheelspin while exiting corners
+   * Front and rear LSD Acceleration are quite low, reducing corner exit stability
+   * Stock torque split / VCD controller is usually set to 40 or lower, and the excess rear wheel torque causes instability and wheelspin when it could be allocated to the front for stability
+   * Many cars just have relatively poor traction no matter how you set them up (eg. Celica Rally Cars)
+   * Many cars are too light, making them difficult to control while also having low traction (eg. RSC Rally Raid, needs 80kg+ ballast at the rear so it can put its powerdown)
+* Some rally cars are much better than others
+   * Impreza Prototype (Capri Rally Normal, see example tunes for dirt and snow)
+      * Very easy to obtain, as you don’t need a rally car to enter Capri Rally
+      * Extremely flat and wide power peak, making wide gears viable
+      * Fantastic traction when set up properly
+   * Lancer Evo Super Rally Car (buy from dealership)
+      * Very expensive, but best overall grip modifiers of any 4WD and is very easy to drive
+   * Impreza Spec C (buy from dealership)
+      * The best traction of all non-special 4WD’s in GT4 (alongside the Lancer Evo Super Rally Car)
+      * Can get 30 / 30 downforce by equipping a rear wing, more than rally cars with 13 / 18
+      * Full tuning guide for the Spec C here
+   * See SpecDB Car Data for a spreadsheet showing each 4WD’s in-game data and their potential (max downforce, grip multipliers etc.)
+   * Dirt / Snow 4WD’s spreadsheet gives a summary of the best 4WD’s for dirt / snow, along with a stat breakdown
+* General tuning guide for 4WD’s / rally cars
+   * For easier driving and improved stability, keep the car’s power around 350hp or less
+   * To preserve mid-RPM torque, avoid turbo upgrades, and instead buy an oil change + mufflers, intercoolers and other engine upgrades 
+      * If equipping a turbo, make sure 1st gear doesn’t get bogged down at low-RPM’s around sharp hairpins
+   * On road cars, keep the car’s weight around 1200kg or higher
+      * Weight reductions affect a hidden variable that makes the car easier to turn, so skip them if you want to avoid oversteer
+   * Equip a rear wing and max out downforce on both sides
+      * Lower rear downforce and raise rear camber to increase A-spec points
+   * Gear trick with 25 auto setting and wide gears
+      * Make sure 1st gear launches the car, but isn’t too fast and doesn’t cause wheelspin
+      * Use 4.000 final gear as a starting point and adjust until car launches smoothly
+   * Set rear height to 120-160 on dirt and snow
+      * Higher = car feels more front-heavy, better stability but reduced responsiveness
+   * Set front to 110-125 on dirt, and 95-105 on snow
+      * Lower = increased stability and responsiveness, but more sensitive to bumps
+   * Soft springs (5.0 - 8.0), dampers (2 - 5) and stabilisers (3 - 4)
+      * If the car feels floaty or swings too much, stiffen the stabilisers up to 6 / 7, then if it still feels loose, stiffen the springs up to 8.0 each side
+   * Front camber to 3.0+ on dirt, 4.0+ on snow
+   * Rear camber to 1.8+ on dirt, 2.2+ on snow
+   * VCD to 50 always
+   * Max rear LSD Accel, min front LSD Decel
+   * Max front LSD Accel on snow
+   * NOS optional but useful on long straights with wide gears
+      * Set to max power and use in 2nd and 3rd gear after exiting corners
+   * Rear brake bias for easier turning while braking
+Professional Events        
+* Need to get IA licence to beat all Professional Events, requiring you to clear IA-15
+   * Bronze time is extremely forgiving, so focus mainly on staying on track
+   * Be patient, brake early and respect the pace car
+   * Learn the track and danger points by doing free runs with a 190 E or similarly powered car
+      * Equip comfort tyres and turn off ASM and TCS to simulate how the car handles
+* World Classics
+   * For easier races, reset line-up if AC 427 or Buick Special appears
+   * Ginetta G4 from Lightweight K is a good choice against a fair line-up
+   * Alternatively, buy a stronger car (Shelby Cobra, Corvette Coupe (C2)) or win the Jaguar E-Type
+   * Some classic cars can get a rear wing for 30 / 30 downforce (Challenger 440 R/T, Toyota 2000GT, Galant GTO MR)
+* Supercar Festival
+   * Tuning strategy for Supercar Festival was discussed in Advanced Tuning
+   * Corvette Z06 is a great budget option for this event
+      *  See example tune
+* GTWC
+   * Minolta 88C-V (from El Capitan endurance)
+      * Enter with a trained B-spec driver using a powerful car with medium sports tyres
+         * Set it to pace 3 and overtake
+         * Exit and re-enter until the Motorsport Elise isn’t in the line-up for an easier race
+      * Slightly fast tyre wear rate, but otherwise one of the fastest LMP’s
+   * Jaguar XJR-9 (50% completion)
+      * The weakest LMP/Group C due to narrow tyres and below-average grip stats, but still well able to compete in GTWC
+   * Black LMP’s (days 694-700, and every 700 days after, from used car lot)
+      * 787B or R92CP for 1,224,999 credits
+      * GT-One or R390 GT1 for 2,924,999 credits
+      * Buy oil change and rigidity refresh immediately
+      * To have enough credits, grind DTM with CLK touring car + stage 4 turbo using B-spec, sell the CLK-GTR, and repeat
+         * Don’t use the CLK-GTR in GTWC, there’s much better options
+      * R92CP is best, followed by GT-One and 787B, then R390 GT1 (has bad front tyre wear and weighs 100kg more than most other cars)
+   * Pescarolo Judd ‘04 (buy from dealership)
+      * Best tyre wear rate of all LMP’s due to unusually high drivetrain inertia, making it a great option for endurances
+      * Judd ‘04 has better rear grip than Courage ‘03 and can get a stage 3 turbo for a mild power increase
+   * Audi R8 (buy from dealership)
+      * The best-gripping LMP/Group C thanks to high grip modifiers and wide tyres, with the nicest driving feel
+      * Also winnable from Sarthe 24hr I, but you’ll already need an LMP/Group C to stand a chance of winning
+   * R89C (beat missions 30-34)
+   * Chaparral 2J (buy from dealership)
+      * Really strong on city tracks due to low tyre wear and high torque at low-RPM’s
+      * Uses ‘ground effects’ instead of downforce, meaning the car will go flying over crests and jumps (eg. Flugplatz on Nordschleife) if you don’t brake early
+      * Also counts as a compact car and classic car when equipped with sports tyres
+   * With proper tuning and a stage 4 turbo, some JGTC’s are surprisingly viable against a balanced line-up thanks to 50 / 70 downforce
+      * Motul Pitwork Z is easily the strongest (won from All Japan GT Championship), while the Xanavi Nismo GT-R, Woodone Tom’s Supra and Au Cerumo Supra are also competitive
+   * General tips for tuning LMP’s
+      * Most LMP’s/Group C’s need hard racing tyres on rear due to extra rear tyre wear
+         * Some can run mediums on both sides depending the track and equipped power upgrades, eg. a stock Audi R8, Peugeot 905 or Pescarolo C60
+      * Don’t buy rigidity increase - worsens handling and balance
+      * Soften the springs to around 5.0 - 6.0 both sides, soften the dampers to 2 bounds and 5 rebounds, and increase the rear camber to 1.6 - 2.2 to increase rear grip
+      * Raise the height to around 95 both sides
+      * If equipping harder tyres on rear, increase LSD Deceleration to increase corner entry stability (around 45-55)
+         * Raise Initial Torque if the car still loses balance with high LSD Deceleration
+      * Front camber can usually be lowered to 1.4 - 1.6 to reduce corner entry understeer
+      * Gear trick with Auto 1 and super-close pattern to prevent wheelspin and increase acceleration (avoid using 1st gear when driving in MT)
+      * Set TCS to 1 or higher to protect the car over bumps
+         * Necessary as all LMP’s have extremely stiff spring rates which causes instability on city tracks like Opera Paris
+         * TCS 0 is possible, but it requires a very specific tuning setup with careful throttle control
+   * Avoid using B-spec - too unreliable and may cost you important races
+   * To make event easier, exit and re-enter to reset the line-up if Minolta 88C-V or Sauber C9 are in pole
+   * Protect your car’s tyres so you don’t need to pit early
+      * Turn while braking, or brake while turning, as little as possible
+      * Tap the accelerator / half-throttle while exiting corners
+      * Don’t floor it until you’ve fully exited the corner
+      * If the car is a 6-speed, keep it in 2nd gear around sharp corners
+   * Series manipulation strategies can allow you to finish the championship in fewer races
+      * Exiting a race doesn’t postpone the entire championship, you instead get 0 points and move onto the next race
+      * Points are awarded to AI based on their position at the time of exit (whoever was in 1st would get 10 points, 2nd place 6, 3rd place 4 etc.)
+      * Pushing the points leader down to 6th before exiting means they’ll only get 1 point
+   * Switch to mediums on rear when pitting if ⅔ of race is done
+* Formula GT
+   * Win your own Formula GT from Nürburgring 24h
+      * Use B-spec to win it for you
+   * See tune here
+* Le Mans 24hr
+   * Equip your LMP with a stage 4 turbo (ideally a Pescarolo C60 or Peugeot 905)
+   * Equip hard tyres on front and super hards on rear
+   * Leave it at pace 3 and overtake
+The Missions & Mission 34
+* Most missions aren’t too difficult with practice
+* Mission 1 is bugged on some versions of the game and won’t count towards completion if it isn’t completed first (unconfirmed, believed to happen on NTSC-U version 1.0 and was fixed in later versions)
+* Mission 23
+   * Need to create big slipstream slingshots between your car and four other AI cars to catch up to 1st
+   * Create a big gap between your car and the pack, then let them slipstream you on the straights
+      * Drive close to the inside of the corners to create distance
+      * Don’t drive too far away or they’ll be out of slipstream range
+      * Don’t stay too close or they won’t get a big enough boost
+   * On lap 3, let one of the AI cars ram into you for a big speed boost once you’ve been overtaken
+   * The AI in this mission is broken on GT4 Online NTSC-U (the version used for modifications like Spec II and randomizer)
+* Mission 34
+   * Easier on PAL for numerous reasons
+      * Starting timer is 8 seconds faster (122 seconds vs. 130 seconds)
+      * PAL’s SLR has shorter braking distances and sharper turning
+         * However, PAL handling bugs also cause the car to lose stability more easily while driving over bumps and curbs
+      * Overtake areas are different (and arguably slightly easier)
+         * SL 65 can be overtaken on Bergwerk, well before the Karussell
+         * 300 SL can be overtaken before the final set of corners
+      * 300 SL finishes 3-4 seconds slower on PAL on average
+   * On emulator, make a save state before the timer ends so you can reset easily
+   * Keep the SLR above 4500 RPM as much as possible
+      * The car has decent power at high-RPM’s and doesn’t lose acceleration by gearing up late
+   * Brake in a straight line, then let go of the accelerator to swerve the car into corners sharply
+   * Dangerous sections to watch out for
+      * Flugplatz
+         * Keep to the left, try to keep low to the ground, brake once you land (don’t turn immediately while braking) 
+         * Try to take a wide turn right while maintaining speed
+      * Adenauer Forst
+         * When climbing uphill, keep right, brake early and cut into the left curb
+         * Continue to brake early until you get to the sharp left turn
+         * Use the full width of the track and ride the curbs to maintain speed
+      * Mutkurve
+         * Brake extremely early and slow down to 185km/h / 115mph
+         * Keep left and cut into the right curb afterwards to maintain speed
+      * Karussell
+         * Try to overtake the SL 65 here
+            * Keep in the outer lane until you see an opening, then move in
+         * Tap the accelerator or half-throttle to maintain speed
+      * Approaching Pflanzgarten
+         * Will need to overtake the SL 500 at some point
+            * Keep right and wait until it moves into the left lane
+            * Avoid contact or you’ll receive a penalty
+         * Try not to go into the gravel at the ‘YouTube corner’
+      * Pflanzgarten
+         * Slow down before the sharp downhill so you land earlier
+         * Keep in 3rd gear for the following right turn
+         * Keep to the right and anticipate the blind left turn
+         * Keep the car perfectly still on the bumpy downhill
+            * Moving the car’s weight here will cause spin-outs
+         * Decelerate before turning right to stay on-track for the chicane and maintain speed
+      * Approaching Döttinger Höhe
+         * Will need to overtake the 190 E
+            * Wait until it moves into the left lane and avoid contact
+      * Approaching the finish
+         * Keep in the right lane while overtaking the SLK Kompressor
+         * Brake early and keep the car still while slowing down for the final corners
+         * Will need to overtake the 300 SL
+            * Don’t rush, stay calm and wait for an opening
+   * Time-savers
+      * Hocheichen grass cut
+         * Stay straight to cut into the grass, then cut into the grass on the left
+         * Try to keep on the left side of the road afterwards
+      * Adenauer Forst grass cut
+         * After the uphill corners, cut into the grass on the left
+         * Skid along the barrier to the right until you re-join with the road
+      * Karussell wallride 
+         * Go full-speed towards the right side of the wall surrounding the Karussell and glide along, gearing down to 2nd mid-way
+            * Avoid hitting the wall head-on or you’ll receive a penalty
+         * Makes the SL 65 overtake much easier
+   * Practice, practice, practice
+      * Buy an SLR and do free runs at Nürburgring
+         * Practice the dangerous sections without being under time pressure
+         * Keep TCS on to simulate how the car handles in the mission
+
+
+
+
+Example Tunes
+Opel Speedster (Speedster Trophy)
+Shopping List
+oil change
+rear wing
+SR muffler
+computer
+NOS
+R flywheel
+2-way LSD
+turbo stage 2
+S suspension
+hard racing tyres
+weight reduction stage 1
+Settings
+NOS power: 70
+
+
+ride height: 109 / 104
+dampers: 4 / 2
+camber: 1.6 / 2.2
+
+
+downforce: 28 / 30
+
+
+ASM [O + U]: 0
+TCS: 0
+Peugeot 206 RC (206 Cup)
+Shopping List
+oil change
+rear wing
+computer
+NOS
+R flywheel
+1-way LSD
+turbo stage 1
+S suspension
+hard racing tyres
+weight reduction stage 1
+Settings
+NOS power: 70
+
+
+ride height: 135 / 125
+dampers: 3 / 2
+camber: 1.4 / 1.4
+
+
+downforce: 30 / 12
+
+
+ASM [O + U]: 0
+TCS: 0 or 1
+Suzuki Concept-S2 (Suzuki Concepts)
+Shopping List
+oil change
+rear wing
+NOS
+1-way LSD
+S suspension
+soft sports tyres (or hard racing tyres)
+weight reduction stage 1
+Settings
+NOS power: 55
+
+
+ride height: 108 / 108
+dampers: 2 / 2
+camber: 1.4 / 1.4
+
+
+downforce: 30 / 12
+
+
+ballast: 20kg at -50 balance
+
+
+ASM [O + U]: 0
+TCS: 0
+Subaru Impreza Rally Car Prototype (Dirt)
+Shopping List
+oil change
+dirt tyres
+Settings
+brake balance: 2 / 6
+
+
+springs: 5.5 / 5.5
+ride height: 125 / 160
+bounds: 3 / 3
+rebounds: 3 / 3
+camber: 3.0 / 1.8
+toe: 0 / 0
+stabilisers: 4 / 4
+
+
+gears: final to 5.500, then auto to 25, then final to 4.000, then set individual gears to 2.124, 1.374, 0.932, 0.646, 0.453, 0.346
+
+
+LSD I: 10 / 10
+LSD A: 40 / 60
+LSD D: 5 / 15
+
+
+downforce: 13 / 18
+
+
+VCD: 50
+
+
+ballast: 25kg at 50 balance
+Subaru Impreza Rally Car Prototype (Snow)
+Shopping List
+oil change
+NOS
+snow tyres
+Settings
+NOS power: 100 (use only in 2nd gear onwards)
+
+
+brake balance: 2 / 10
+
+
+springs: 3.0 / 3.0
+ride height: 85 / 160
+bounds: 2 / 2
+rebounds: 5 / 5
+camber: 3.4 / 2.6
+toe: 0 / 0
+stabilisers: 3 / 5
+
+
+gears: final to 5.500, then auto to 15, then final to 5.100, then set individual gears to 1.847, 1.263, 1.010, 0.815, 0.669, 0.552
+
+
+LSD I: 15 / 35
+LSD A: 60 / 60
+LSD D: 5 / 15
+
+
+downforce: 13 / 18
+
+
+VCD: 50
+
+
+ballast: 65kg at 50 balance
+Chevrolet Corvette Z06 (Supercar Festival)
+Shopping List
+oil change
+rear wing
+custom transmission
+R flywheel
+custom LSD
+supercharger
+S suspension
+soft sports tyres
+weight reduction stages 1 + 2
+Settings
+ride height: 120 / 100
+dampers: 2 / 5
+camber: 1.6 / 1.4
+
+
+gears: final to 5.500, then auto to 1, then final to 2.900, then set individual gears to 1.993, 1.605, 1.270, 1.027, 0.834, 0.678
+
+
+LSD I: 10
+LSD A: 60
+LSD D: 5 
+
+
+downforce: 30 / 30
+
+
+ballast: 100kg at 50 balance
+
+
+ASM [O + U]: 0
+TCS: 0
+Minolta Toyota 88C-V Race Car (GTWC)
+Shopping List
+oil change
+hard racing tyres
+Settings
+tyres: medium / hard [R3 / R2]
+
+
+brake balance: 6 / 2
+
+
+springs: 5.2 / 5.2
+ride height: 102 / 95
+bounds: 2 / 2
+rebounds: 5 / 5
+camber: 1.8 / 2.0
+toe: 0 / 0
+stabilisers: 6 / 7
+
+
+gears: final to 5.500, then auto to 1 then final to 2.600, then set individual gears to 2.882, 2.061, 1.685, 1.390, 1.159, 0.976
+
+
+downforce: 63 / 88
+
+
+LSD I: 60
+LSD A: 60
+LSD D: 55 
+
+
+ASM [O + U]: 0
+TCS: 0 or 1 (set to 1 if driving in AT)
+Formula Gran Turismo (Formula GT)
+Shopping List
+N/A
+Settings
+brake balance: 4 / 2
+
+
+springs: 10.0 / 10.0
+ride height: 65 / 65
+bounds: 2 / 2
+rebounds: 5 / 6
+camber: 1.4 / 2.0
+toe: 0 / 0
+
+
+gears: final to 5.500, then auto to 1, then final to 2.500, then set individual gears to 5.930, 4.463, 3.730, 3.130, 2.650, 2.268, 1.988
+
+
+downforce: 69 / 105
+
+
+LSD I: 20
+LSD A: 60
+LSD D: 35
+
+
+ASM [O + U]: 0
+TCS: 0 (or 1 for bumpy tracks)
+Endurance Tunes
+General Notes
+* All settings are focused on optimising tyre and fuel efficiency (especially when driven by B-spec in endurances)
+* Oil change is skipped, as the 5% power boost would wear away mid-endurance
+* Gear setups are tuned specifically to manipulate B-spec into keeping the car at low-RPM’s exiting corners, reducing tyre wear
+   * If driving in MT using A-spec, you can apply your own gear setup (using the gear trick with auto 1 and Super-Close Gear Pattern), then keep the car in 2nd gear exiting corners, while having better acceleration on straights thanks to closer gears
+* All setups were tested with a B-spec driver with 5000 overall skill, but 7000+ overall skill  is recommended for consistent results (following B-spec training)
+* All setups were tested on NTSC-U; setups that use racing tyres may perform unpredictably on PAL due to faster tyre wear and unusual downforce physics due to 50 FPS
+* Remember to buy the rigidity refresh after long endurances, or after the mileage goes above 1,000km / 630 miles
+Mazda MX-5 Miata ‘89
+Shopping List
+rear wing
+SR muffler
+brake balance controller
+NA tuning stage 2
+port polish
+engine balancing
+computer
+custom transmission
+custom LSD
+driveshaft
+R suspension
+weight reduction stage 1 + 2 + 3
+comfort tyres
+rigidity refresh (optional but recommended)
+Settings
+tyres: two options
+comfort / comfort [C2 / C2] for B-spec one-stop strategy
+medium / medium [S2 / S2] for A-spec or regular B-spec strategy
+
+
+brake balance: 5 / 8
+
+
+springs: 5.8 / 6.4
+ride height: 108 / 95        
+bounds: 2 / 2
+rebounds: 5 / 5
+camber: 1.4 / 1.8
+toe: 0 / 0
+stabilisers: 5 / 7
+
+
+gears: final to 5.500, then auto to 1, then final to 2.500, then set individual gears to 2.487, 1.975, 1.586, 1.206, 0.967
+
+
+downforce: 30 / 30
+
+
+LSD I: 30
+LSD A: 60
+LSD D: 5
+
+
+ASM [O + U]: 0
+TCS: 0 or 1
+Notes
+Purchased from 80’s/Historic used car dealership (appears often)
+Use for:
+* Roadster 4hr Endurance
+Can do 45+ laps of Tsukuba before needing to pit
+Set B-spec to pace 2 and overtake
+V-Special Type-II can also be used, as it’s the second-lightest NA Miata and is cheaper to upgrade to ~170hp
+Rigidity refresh will improve handling and reduce body roll
+For easier line-up, reset until any of the 1800 RS’s aren’t in line-up or are in 4th/5th
+Suzuki GSX-R/4
+Shopping List
+rear wing
+R muffler
+brake balance controller
+port polish
+engine balancing
+computer
+custom transmission
+triple clutch
+R flywheel
+custom LSD
+turbo stage 2
+R suspension
+weight reduction stage 1 + 2 + 3
+super hard racing tyres (for Laguna Seca)
+Settings
+brake balance: 8 / 5
+
+
+springs: 8.2 / 8.2
+ride height: 100 / 100
+bounds: 2 / 2
+rebounds: 5 / 5
+camber: 1.6 / 1.6
+toe: 0 / 0
+stabilisers: 6 / 7
+
+
+gears: final to 6.500, then auto to 25, then final to 3.500, then set individual gears to 2.287, 1.720, 1.318, 0.955, 0.729, 0.586
+
+
+downforce: 30 / 30
+
+
+LSD I: 30
+LSD A: 30
+LSD D: 30
+
+
+ASM [O + U]: 0
+TCS: 0
+Notes
+Won from Suzuki Concepts manufacturer event in Suzuki dealership
+Use for:
+* Laguna Seca 200 Miles (equip racing super hards)
+* Nurburgring 4h Endurance
+* Motegi 8h Endurance
+* Tsukuba 9h Endurance
+* El Capitan 200 Miles
+* New York 200 Miles
+Exit and re-enter if Motul Pitwork Z or Xanavi Nismo GT-R are in line-up
+Can do 63+ laps of Tsukuba before needing to pit
+Set B-spec to pace 3 and overtake until in 1st, then lower to 2
+See the tune list for a regular GSX-R/4 tune
+Nissan Motul Pitwork Z
+Shopping List
+super hard racing tyres
+hard racing tyres (for Grand Valley 300km)
+Settings
+tyres: super hard / super hard [R1 / R1]
+
+
+brake balance: 6 / 4
+
+
+springs: 5.2 / 5.4
+ride height: 90 / 90
+bounds: 2 / 2
+rebounds: 5 / 5
+camber: 1.4 / 1.4
+toe: 0 / 0
+stabilisers: 6 / 7
+
+
+gears: final to 5.500, then auto to 17, then final to 2.500, then set individual gears to 1.930, 1.475, 1.150, 0.847, 0.656, 0.535
+
+
+downforce: 50 / 70
+
+
+LSD I: 30
+LSD A: 60
+LSD D: 5
+
+
+ASM [O + U]: 0
+TCS: 0
+Notes
+Won from All Japan GT Championship in Japanese Events
+Use for:
+* Grand Valley 300km (equip racing hards)
+* Tokyo R246 300km
+* Nurburgring 24h Endurance
+* Suzuka 1000km
+Exit and re-enter if Motul Pitwork Z or Xanavi Nismo GT-R are in line-up
+Can do 6 laps of Nur before needing to pit
+Set B-spec to pace 4 and overtake until in 1st, then lower to 3
+Buy the rigidity refresh after very long endurances
+Also works well with sports mediums
+See the tune list for a regular Motul Pitwork Z tune
+Minolta Toyota 88C-V Race Car
+Shopping List
+super hard racing tyres
+hard racing tyres
+Settings
+tyres: hard / super hard [R2 / R1]
+
+
+brake balance: 6 / 2
+
+
+springs: 5.6 / 5.6
+ride height: 100 / 100
+bounds: 2 / 2
+rebounds: 5 / 5
+camber: 2.0 / 1.8
+toe: 0 / 0
+stabilisers: 6 / 7
+
+
+gears: final to 5.500, then auto to 25, then final to 2.500, then set individual gears to 2.128, 1.565, 1.180, 0.744, 0.571, 0.462
+
+
+downforce: 63 / 88
+
+
+LSD I: 60
+LSD A: 60
+LSD D: 55 
+
+
+ASM [O + U]: 0
+TCS: 0 or 1
+Notes
+Won from El Capitan 200 Miles in Endurance Events
+Use for:
+* Super Speedway 150 Miles
+* Circuit de la Sarthe 24h I
+* Circuit de la Sarthe 24h II
+* Fuji 1000km
+* Infineon World Sports
+* Any non-timed endurance, instead of the Motul Pitwork Z, for an easy victory
+Can do 8 laps of Sarthe I before needing to pit
+Set B-spec to pace 4 and overtake
+Also works for Formula GT as well if you’re brave enough
+Buy the rigidity refresh after very long endurances
+See above for a regular Minolta 88C-V tune
+Resources
+Recommended Cars
+General Notes
+* All of this data was obtained from SpecDB (more info here)
+* This only applies to vanilla GT4, and may not be accurate to mods like Spec II due to changes made to car stats
+* Cars are very roughly ordered based on personal preference
+* Wider tyres, or higher grip modifier = generally less tyre wear on that side of the car
+* Higher chassis stiffness = more resistance while turning
+* Around 50:50 weight distribution (plus low overall weight) is ideal for balanced wear, but it also depends on the car’s power and other factors, as more rear weight on high-powered cars can increase grip and potentially reduce rear tyre wear
+* Downforce has little-to-no effect on tyre wear on most tracks when playing on 60 FPS, so more is usually better for improved stability, cornering grip and braking distances
+   * On PAL 50 FPS, most high-downforce MR’s stutter at high speeds and wear their tyres much faster than normal (affects both the AI and the player)
+   * Many LMP’s and rear-heavy cars prefer reduced front downforce for a better balance of front and rear grip, especially when running harder tyres on rear
+* Almost all of these cars have been tuned by me, and my setups can be found in the Tune List
+   * Gear setup and ballast adjustment is essential for most of these cars to avoid heavy tyre wear at low speeds in technical tracks (eg. Opera Paris, Hong Kong)
+GTWC / Extreme Events
+(tested with either R3 / R3, R3 / R2 or R2 / R2, all cars have 0 / 0 chassis stiffness excl. Chaparral 2J)
+
+
+* Minolta Toyota 88C-V Race Car ‘89
+   * 49:51 weight distribution, 850kg
+   * 320-width tyres on front, 350-width tyres on rear
+   * 100 / 106 grip modifiers
+   * 63 / 88 downforce
+   * Relatively easy to obtain from El Capitan 200 Miles
+* Audi R8 Race Car ‘01
+   * 49:51 weight distribution, 900kg
+   * 330-width tyres on front, 360-width tyres on rear
+   * 105 / 108 grip modifiers
+   * 63 / 88 downforce
+   * Best-gripping non-F1 car in the game
+* Playstation Pescarolo C60/Judd Race Car ‘04
+   * 49:51 weight distribution, 900kg
+   * 330-width tyres on front, 370-width tyres on rear
+   * 103 / 106 grip modifiers
+   * 63 / 88 downforce
+   * High drivetrain inertia results in slower rear tyre wear
+* Sauber Mercedes C9 Race Car ‘89
+   * 49:51 weight distribution, 893kg
+   * 320-width tyres on front, 340-width tyres on rear
+   * 100 / 106 grip modifiers
+   * 63 / 88 downforce
+* Nissan R92CP Race Car ‘92
+   * 49:51 weight distribution, 900kg
+   * 320-width tyres on front, 350-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 63 / 88 downforce
+   * Can be bought as a used car on days 694-700 (will need rigidity refresh)
+* BMW V12 LMR Race Car ‘99
+   * 49:51 weight distribution, 900kg
+   * 330-width tyres on front, 370-width tyres on rear
+   * 103 / 107 grip modifiers
+   * 63 / 88 downforce
+   * Better stats than the Judd on paper, but has faster rear tyre wear due to low drivetrain inertia
+* Nissan R89C Race Car ‘89
+   * 49:51 weight distribution, 900kg
+   * 300-width tyres on front, 350-width tyres on rear
+   * 100 / 106 grip modifiers
+   * 63 / 88 downforce
+* Pescarolo Courage C60/Peugeot Race Car ‘04
+   * 49:51 weight distribution, 900kg
+   * 330-width tyres on front, 370-width tyres on rear
+   * 103 / 104 grip modifiers
+   * 63 / 88 downforce
+* Chaparral 2J Race Car ‘70
+   * 47:53 weight distribution, 821kg
+   * 280-width tyres on front, 410-width tyres on rear (widest rear tyres in the game)
+   * 100 / 100 grip modifiers
+   * 1 / 1 chassis stiffness
+   * No downforce, but has ‘ground effects’ for enhanced grip on flat surfaces
+* Peugeot 905 Race Car ‘92
+   * 49:51 weight distribution, 750kg
+   * 320-width tyres on front, 360-width tyres on rear
+   * 100 / 100 grip modifiers
+   * 63 / 88 downforce
+   * Slow gear shifts can be circumvented with these gear setups or driving in MT
+* Bentley Speed 8 Race Car ‘03
+   * 49:51 weight distribution, 900kg
+   * 290-width tyres on front, 310-width tyres on rear
+   * 105 / 108 grip modifiers
+   * 63 / 88 downforce
+* Toyota GT-One Race Car (TS020) ‘99
+   * 50:50 weight distribution, 900kg
+   * 290-width tyres on front, 310-width tyres on rear
+   * 101 / 105 grip modifiers
+   * 63 / 88 downforce
+   * Can be bought as a used car on days 694-700 (will need rigidity refresh)
+   * Second-lowest wind drag in the game, ideal for high-speed tracks
+* Mazda 787B Race Car ‘91
+   * 49:51 weight distribution, 830kg
+   * 300-width tyres on front, 350-width tyres on rear
+   * 100 / 106 grip modifiers
+   * 63 / 88 downforce
+   * Can be bought as a used car on days 694-700 (will need rigidity refresh)
+* Nissan R390 GT1 Race Car ‘98
+   * 49:51 weight distribution, 1000kg
+   * 280-width tyres on front, 335-width tyres on rear
+   * 101 / 105 grip modifiers
+   * 63 / 88 downforce
+   * Can be bought as a used car on days 694-700 (will need rigidity refresh)
+* Jaguar XJR-9 Race Car ‘88
+   * 49:51 weight distribution, 894kg
+   * 305-width tyres on front and rear
+   * 100 / 100 grip modifiers
+   * 63 / 88 downforce
+   * Obtained by reaching 50% completion
+* Nissan Motul Pitwork Z (JGTC) ‘04
+   * 51:49 weight distribution, 1080kg
+   * 330-width tyres on front and rear
+   * 103 / 104 grip modifiers
+   * 50 / 70 downforce
+   * Gets over 950hp with stage 4 turbo
+   * Easy to obtain from All Japan GT Championship
+* Nissan Xanavi Nismo GT-R (JGTC) ‘03
+   * 52:48 weight distribution, 1080kg
+   * 330-width tyres on front and rear
+   * 50 / 70 downforce
+   * 102 / 106 grip modifiers
+   * Can compete with LMP’s with stage 4 turbo
+* Toyota Woodone Tom’s Supra (JGTC) ‘03
+   * 53:47 weight distribution, 1100kg
+   * 310-width tyres on front and rear
+   * 102 / 103 grip modifiers
+   * 50 / 70 downforce
+   * Gets over 960hp with stage 4 turbo
+* Toyota Au Cerumo Supra (JGTC) ‘01
+   * 51:49 weight distribution, 1100kg
+   * 330-width tyres on front and rear
+   * 101 / 102 grip modifiers
+   * 50 / 70 downforce
+   * Can compete with LMP’s with stage 4 turbo
+* Nissan Xanavi Hiroto GT-R (JGTC) ‘01
+   * 54:46 weight distribution, 1100kg
+   * 335-width tyres on front and rear
+   * 101 / 102 grip modifiers
+   * 50 / 70 downforce
+   * Can compete with LMP’s with stage 4 turbo
+* Honda Takata Dome NSX (JGTC) ‘03
+   * 45:55 weight distribution, 1170kg
+   * 325-width tyres on front, 330-width tyres on rear
+   * 103 / 109 grip modifiers
+   * 50 / 70 downforce
+   * Gets over 960hp with stage 4 turbo
+   * NA tuning stage 3 can be used in endurances for wider torque curve
+Dirt / Snow 4WD’s
+(tyre widths are for dirt/snow tyres only, as they have different widths than tarmac tyres)
+
+
+Tuning builds: Gran Turismo 4: Six Rally Builds You Should Try
+
+
+* Subaru Impreza Sedan WRX STi spec C (GD, Type-II) `04
+   * 55:45 weight distribution, 1164kg after stage 3
+   * 205-width tyres on front and rear
+   * 103 / 105 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mitsubishi Lancer Evolution Super Rally Car `03
+   * 55:45 weight distribution, 1230kg
+   * 205-width tyres on front and rear
+   * 105 / 105 grip modifiers
+   * 0 / 0 chassis stiffness
+   * 13 / 18 downforce, can’t get a rear wing
+* Subaru Impreza Rally Car `03
+   * 53:47 weight distribution, 1230kg
+   * 205-width tyres on front and rear
+   * 103 / 103 grip modifiers
+   * 0 / 0 chassis stiffness
+   * 13 / 18 downforce, can’t get a rear wing
+* Nissan Skyline GT-R M-spec Nur (R34) `02
+   * 56:44 weight distribution, 1311kg after stage 3
+   * 205-width tyres on front and rear
+   * 103 / 103 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mitsubishi Lancer Evolution VIII RS `03
+   * 62:38 weight distribution, 1122kg after stage 3
+   * 205-width tyres on front and rear
+   * 103 / 103 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Audi S4 `03
+   * 60:40 weight distribution, 1377kg after stage 3
+   * 205-width tyres on front and rear
+   * 103 / 103 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mine’s Lancer Evolution VI ‘00
+   * 60:40 weight distribution, 1173kg after stage 3
+   * 205-width tyres on front and rear
+   * 102 / 103 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 30 / 35 downforce with rear wing
+* Subaru Legacy B4 2.0GT specB `03
+   * 59:41 weight distribution, 1215kg after stage 3
+   * 205-width tyres on front and rear
+   * 102 / 102 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Subaru Impreza Rally Car ‘01 / Rally Car Prototype `01
+   * 54:46 weight distribution, 1230kg
+   * 205-width tyres on front and rear
+   * 102 / 102 grip modifiers
+   * 0 / 0 chassis stiffness
+   * 13 / 18 downforce, can’t get a rear wing
+   * Easy to obtain from Capri Rally Normal
+   * Prototype has narrower chassis and less wind drag
+Classic Cars
+(production cars from <= 1970 only, tested with S2 / S2 and LSD / transmission upgrades equipped)
+
+
+* Shelby Cobra 427 ‘67
+   * 48:52 weight distribution, 939kg after stage 3
+   * 245-width tyres on front, 295-width tyres on rear
+   * 93 / 93 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* AC Cars 427 S/C `66
+   * 48:52 weight distribution, 1114kg after stage 3
+   * 245-width tyres on front, 275-width tyres on rear
+   * 92 / 95 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* Dodge Charger 440 R/T `70
+   * 50:50 weight distribution, 1369kg after stage 3
+   * 275-width tyres on front and rear
+   * 92 / 95 grip modifiers
+   * 3 / 3 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Lotus Elan S1 ‘62
+   * 55:45 weight distribution, 581kg after stage 3
+   * 145-width tyres on front and rear
+   * 88 / 88 grip modifiers
+      * Due to a glitch, cars with < 90 grip modifiers have very responsive handling
+   * 4 / 4 chassis stiffness
+   * 0 downforce, can’t get a rear wing
+* Chevrolet Corvette Convertible (C1) `54
+   * 60:40 weight distribution, 1112kg after stage 3
+   * 185-width tyres on front and rear
+      * Also has the 14th tallest tyres of any car in the game
+   * 85 / 85 grip modifiers
+      * Due to a glitch, cars with < 90 grip modifiers have very responsive handling
+   * 3 / 3 chassis stiffness
+   * 0 downforce, can’t get a rear wing
+* Nissan Skyline Sport Coupe (BLRA-3) `62
+   * 60:40 weight distribution, 1147kg after stage 3
+   * 155-width tyres on front and rear
+   * 88 / 88 grip modifiers
+      * Due to a glitch, cars with < 90 grip modifiers have very responsive handling
+   * 4 / 4 chassis stiffness
+   * 0 downforce, can’t get a rear wing
+* Chevrolet Corvette Stingray L46 350 (C3) `69
+   * 55:45 weight distribution, 1266kg after stage 3
+   * 215-width tyres on front and rear
+   * 93 / 93 grip modifiers
+   * 3 / 3 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mazda 110S (L10A) `67
+   * 50:50 weight distribution, 855kg after stage 3
+   * 165-width tyres on front and rear
+   * 93 / 93 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mazda 110S (L10B) `68
+   * 50:50 weight distribution, 873kg after stage 3
+   * 155-width tyres on front and rear
+   * 93 / 93 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Toyota 2000GT `67
+   * 55:45 weight distribution, 985kg after stage 3
+   * 165-width tyres on front and rear
+   * 93 / 93 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mitsubishi Galant GTO MR ‘70
+   * 60:40 weight distribution, 891kg after stage 3
+   * 165-width tyres on front and rear
+   * 94 / 94 grip modifiers
+   * 3 / 3 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Toyota Celica 1600GT (TA22) `70
+   * 60:40 weight distribution, 855kg after stage 3
+   * 165-width tyres on front and rear
+   * 94 / 94 grip modifiers
+   * 3 / 3 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Nissan Skyline Hard Top 2000GT-R (KPGC10) `70
+   * 60:40 weight distribution, 968kg after stage 3
+   * 165-width tyres on front and rear
+   * 92 / 95 grip modifiers
+   * 3 / 3 chassis stiffness
+   * 30 / 30 downforce with rear wing
+* Mercedes-Benz 300 SL Coupe `54
+   * 60:40 weight distribution, 1100kg after stage 3
+   * 185-width tyres on front and rear
+   * 92 / 92 grip modifiers
+   * 1 / 1 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* Honda S800 `66
+   * 50:50 weight distribution, 655kg after stage 3
+   * 155-width tyres on front and rear
+   * 93 / 93 grip modifiers
+   * 4 / 4 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* Ginetta G4 ‘64
+   * 50:50 weight distribution, 413kg after stage 3
+   * 185-width tyres on front and rear
+   * 91 / 91 grip modifiers
+   * 4 / 4 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* Volkswagen Karmann Ghia Coupe (Type-1) `68
+   * 45:55 weight distribution, 764kg after stage 3
+   * 165-width tyres on front and rear
+   * 93 / 93 grip modifiers
+   * 3 / 3 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* Mercury Cougar XR-7 `67
+   * 55:45 weight distribution, 1205kg after stage 3
+   * 255-width tyres on front and rear
+   * 93 / 94 grip modifiers
+   * 4 / 4 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+* Shelby Mustang G.T. 350R `65
+   * 55:45 weight distribution, 1077kg after stage 3
+   * 225-width tyres on front and rear
+   * 91 / 93 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 0 / 0 downforce, can’t get a rear wing
+Supercar Festival
+(tested with S3 / S3, all cars have 1 / 1 chassis stiffness unless otherwise noted)
+
+
+* Shelby Series 1 Super Charged `03
+   * 50:50 weight distribution, 1057kg after stage 3
+   * 265-width tyres on front, 315-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 3 + other power upgrades
+* Ford GT ‘05
+   * 43:57 weight distribution, 1276kg after stage 3
+   * 235-width tyres on front, 315-width tyres on rear
+   * 104 / 107 grip modifiers
+   * 30 / 50 downforce with rear wing
+   * Power upgrades optional
+* Lotus Esprit Sport 350  ‘00
+   * 43:57 weight distribution, 1105kg after stage 3
+   * 235-width tyres on front, 295-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 2 / 2 chassis stiffness
+   * 30 / 30 downforce with rear wing
+   * Eligible with turbo stage 3 / 4 + other power upgrades
+* BMW M5 ‘05
+   * 50:50 weight distribution, 1423kg after stage 3
+   * 255-width tyres on front, 285-width tyres on rear
+   * 103 / 107 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Power upgrades optional
+* Nissan Skyline GT-R M-spec Nur (R34) `02
+   * 56:44 weight distribution, 1311kg after stage 3
+   * 245-width tyres on front and rear
+   * 103 / 103 grip modifiers
+   * 30 / 33 downforce with rear wing
+   * Eligible with original turbo + other power upgrades
+* Mazda RX-7 Spirit R Type A (FD) `02
+   * 50:50 weight distribution, 1079kg after stage 3
+   * 235-width tyres on front, 255-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with original turbo + other power upgrades
+* BMW M3 CSL ‘03
+   * 50:50 weight distribution, 1177kg after stage 3
+   * 235-width tyres on front, 265-width tyres on rear
+   * 104 / 108 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 3 + other power upgrades
+* BMW M3 GTR ‘03
+   * 49:51 weight distribution, 1147kg after stage 3
+   * 225-width tyres on front, 255-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 2 / 3 + other power upgrades
+* Dodge Viper SRT10 `03
+   * 48:52 weight distribution, 1272kg after stage 3
+   * 275-width tyres on front, 345-width tyres on rear
+   * 97 / 104 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with supercharger / NA tuning stage 2 / 3 + other power upgrades
+* Chevrolet Corvette Z06 (C5) `00
+   * 53:47 weight distribution, 1197kg after stage 3
+   * 265-width tyres on front, 295-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with supercharger / NA tuning stage 2 / 3 + other power upgrades
+* Spyker C8 Laviolette `02
+   * 52:48 weight distribution, 941kg after stage 3
+   * 225-width tyres on front, 265-width tyres on rear
+   * 94 / 99 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 2 / 3 + other power upgrades
+* TVR Tuscan Speed 6 ‘00
+   * 50:50 weight distribution, 968kg after stage 3
+   * 225-width tyres on front, 255-width tyres on rear
+   * 93 / 103 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 3 + other power upgrades
+* Aston Martin DB9 Coupe `03
+   * 50:50 weight distribution, 1419kg after stage 3
+   * 235-width tyres on front, 275-width tyres on rear
+   * 100 / 105 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 1 / 2 / 3 + other power upgrades
+* Mercedes-Benz SL 55 AMG (R230) `02
+   * 50:50 weight distribution, 1622kg after stage 3
+   * 255-width tyres on front, 285-width tyres on rear
+   * 99 / 105 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 1 / 2 / 3 + other power upgrades
+* Jaguar XKR R-Performance `02
+   * 52:48 weight distribution, 1440kg after stage 3
+   * 245-width tyres on front, 255-width tyres on rear
+   * 98 / 104 grip modifiers
+   * 30 / 30 downforce with rear wing
+   * Eligible with NA tuning stage 2 / 3 + other power upgrades
+* Mercedes-Benz SLR McLaren `03
+   * 47:53 weight distribution, 1467kg after stage 3
+   * 245-width tyres on front, 295-width tyres on rear
+   * 105 / 112 grip modifiers
+   * 0 / 0 chassis stiffness
+   * 0 / 30 downforce, can’t get rear wing
+   * Power upgrades optional
+Gear Patterns
+Close Gear Pattern
+  
+
+
+
+* Advantages
+   * Improved acceleration at both low and high speeds for all cars, as the distance between each gear is consistently short
+   * Reduced clutch stall as the RPM needle spends less time falling while gearing up, resulting in faster gear shifts
+   * Especially improved acceleration for cars with narrow power bands and/or poor torque at low-RPM’s
+   * Wheelspin in 1st gear is reduced for a cleaner launch, particularly if TCS is set to 0
+* Disadvantages
+   * 1st gear is sacrificed and made as long as possible, resulting in a slower launch if the final gear is too low, especially if TCS is enabled
+   * Driving in manual may be required for some cars to keep it in the power band if it’s before or after redline
+   * Cars with 5-speed gearboxes, or MR’s/RR’s/4WD’s, may not have enough top speed if final is too high
+   * Tyre/fuel economy worsens, as the car is always at RPM’s where power is high
+   * Nitrous becomes more difficult to utilise, as the successive short gears may cause wheelspin once nitrous is activated
+* Best Used With
+   * Any car, particularly ones with narrow power bands
+* Notes
+   * Apply the gear trick with the lowest Auto possible, then adjust final so 1st gear gives a powerful launch without too much wheelspin
+   * If 1st gear is still too short, apply the gear trick again with a higher Auto
+Wide Gear Pattern
+  
+
+
+
+* Advantages
+   * Ridiculously high potential top speeds, in combination with a very powerful 1st gear launch
+   * Reduced gear shifts, as the distance between gears is as large as possible
+   * Improved traction on dirt/snow due to reduced torque in 2nd gear onwards
+   * Improved fuel/tyre economy, as the car isn’t constantly at RPM’s where power is high (great for B-spec endurances)
+   * 100-power nitrous can effectively be used in 2nd gear alongside a short 1st gear 
+* Disadvantages
+   * Significantly reduced acceleration in cars with narrow power bands
+   * Gear shifts become longer and more costly, as the RPM needle needs to travel a greater distance every time you gear up
+   * Acceleration at high speeds is noticeably reduced as wind resistance begins to apply
+* Best Used With
+   * Dirt/snow builds for cars with wide power bands
+   * Cars with high-powered NOS, where you want to be able to use it in 2nd gear onwards without wheelspin (though you can also use the close pattern and gear up twice from 1st to 3rd)
+   * B-spec endurance builds
+* Notes
+   * Apply the gear trick with any Auto (25 gives the widest gears), then adjust final so 1st gear gives a powerful launch
+Super-Close Gear Pattern
+  
+
+
+
+* Advantages
+   * Even better acceleration than the regular close gear setup at mid-to-high speeds, as the RPM drop between 3rd through 6th is smaller
+   * More capable of reaching high speeds before wind resistance forces the car to slow down
+   * The longer 2nd gear improves corner exit traction in cars prone to wheelspin
+   * Optimal for qualifying, rolling starts or endurances, where 1st gear isn’t needed
+   * The rest of the advantages of the close gear setup also apply here
+* Disadvantages
+   * Driving in manual is strongly recommended, as the car can drop to 1st gear in slower corners with AT, causing heavy wheelspin while exiting
+   * Both 1st and 2nd gear are sacrificed, reducing acceleration in tight cornering sections compared to the regular close gear setup if final is too long
+   * Top speed is reduced to an even greater degree if final is too short
+   * The rest of the disadvantages of the close gear setup also apply here
+* Best Used With
+   * Cars with very narrow power bands at high-RPM’s, where you need a fast 1st gear for launching, a long 2nd gear for traction exiting corners, and close gears from 3rd gear onwards for reaching high speeds
+   * Cars with 7-speed gearboxes, as you can skip 1st gear entirely and launch in 2nd gear without sacrificing top speed
+   * A-spec endurance builds on tracks where 1st gear is rarely used
+* Notes
+   * Apply the gear trick with the lowest Auto possible, then adjust final so 1st/2nd gear gives a powerful launch without too much wheelspin, and 2nd gear exits sharp corners cleanly without wheelspin
+   * If 1st gear is still too short, apply the gear trick again with a higher Auto
+
+
+Drivetrain Upgrade Effects
+(thanks to dudejo for providing this)
+
+
+Inertia Flywheel (iflywheel)
+	Effect (lower = faster gear shifts)
+	Sports Clutch
+	-3%
+	Twin-Plate Clutch
+	-6%
+	Triple-Plate Clutch
+	-10%
+	Sports Flywheel
+	-6%
+	Semi-Racing Flywheel
+	-13%
+	Racing Flywheel
+	-20%
+	
+
+	
+
+	Inertia Drive Wheel (iwheelF/R)
+	Effect (lower = faster launch and corner exit, faster tyre wear)
+	Sports Clutch
+	-2%
+	Twin-Plate Clutch
+	-6%
+	Triple-Plate Clutch
+	-10%
+	Sports Flywheel
+	-2%
+	Semi-Racing Flywheel
+	-6%
+	Racing Flywheel
+	-10%
+	Carbon Driveshaft
+	 -3%
+	
+
+	
+
+	Inertia Propeller Shaft (ipropF/R)
+	Effect (lower = faster launch and corner exit, faster tyre wear)
+	Carbon Driveshaft
+	 -20%
+	
+
+	
+
+	Engine Brake (enginebrake)
+	Effect (higher = faster gear shifts & engine braking)
+	Sports Clutch
+	+4%
+	Twin-Plate Clutch
+	+9%
+	Triple-Plate Clutch
+	+13%
+	Sports Flywheel
+	+3%
+	Semi-Racing Flywheel
+	+6%
+	Racing Flywheel
+	+9%
+	Carbon Driveshaft
+	+5%
+	
+
+	
+
+	Clutch Force (stclutchq)
+	Effect (unknown, possibly unused?)
+	Sports Clutch
+	+50%
+	Twin-Plate Clutch
+	+50%
+	Triple-Plate Clutch
+	+140%
+	
+
+SpecDB Car Data
+View spreadsheet here
+
+
+Notes:
+* All data was obtained from NTSC-U SpecDB tables, included with Nenkai’s GT4SaveEditor
+* Cars are sorted by Full Name
+* All cars are maxed out with all drivetrain upgrades and weight reductions
+   * Drivetrain upgrades affect inertia and engine braking (see table above)
+   * Weight reductions reduce mass and yaw radius
+* Engine stats are stock with no engine wear, oil change or upgrades
+* Max DF is increased by 30 / 30 for cars that can get a rear wing
+* Higher grip modifier = better traction on that side of the car while cornering
+* Less wind drag = less wind resistance at high speeds, higher top speed
+* Larger / wider tyres = better cornering grip and traction, reduced tyre wear
+* Lower yaw radius = sharper turn radius due to increased body roll
+* Narrower width = easier turning, but less stable
+Prize Cars by B-Spec Sub-Class
+All cars are completely stock, with no oil change or upgrades
+(translated from the Japanese author’s blog)
+
+
+A-1
+	
+
+	
+
+	Mercedes-Benz Patent Motorwagen '86
+	A-1
+	European Classic Car Championship
+	Mercedes-Benz Daimler Motor Carriage '86
+	A-1
+	World Classic Car Series
+	Ford Model T Tourer '15
+	A-1
+	Super License (Gold)
+	Subaru Subaru 360 '58
+	A-1
+	Subaru 360 Race
+	Daihatsu Midget '63
+	A-1
+	Daihatsu Midget II Race
+	Citroen 2CV Type A '54
+	A-1
+	French Open Championship
+	Citroen 2CV Type A '54
+	A-1
+	Citroen 2HP - 2CV
+	Honda Life Step Van '72
+	A-1
+	Japanese Compact Cup
+	Volkswagen Beetle 1100 Standard (Type-11) '49
+	A-1
+	Volkswagen Beetle Cup
+	Honda S500 '63
+	A-1
+	Domestic Class B Licence (Gold)
+	Volvo 240 GLT Estate '88
+	A-1
+	European Hot Hatch Car Championship
+	Triumph Spitfire 1500 '74
+	A-1
+	Triumph Spitfire cup
+	Autobianchi A112 Abarth '79
+	A-1
+	Sunday Cup
+	Volkswagen Karmann Ghia Coupe (Type-1) '68
+	A-1
+	Volkswagen Lupo Cup
+	Mitsubishi i '03
+	A-1
+	Mitsubishi Mirage Cup
+	Volkswagen Lupo 1.4 '02
+	A-1
+	Domestic Class B Licence (Bronze)
+	 A-2
+	 
+	 
+	Nissan Bluebird Rally Car (510) '69
+	A-2
+	Whistler Ice Race (Hard)
+	Honda S800 RSC Race Car '68
+	A-2
+	World Compact Car Race
+	Isuzu 117 Coupe '68
+	A-2
+	Isuzu Sports Classic
+	Daihatsu Storia X4 '00
+	A-2
+	Daihatsu Copen Race
+	Chevrolet Corvette Convertible (C1) '54
+	A-2
+	American Championship
+	Alfa Romeo Giulia Sprint Speciale '63
+	A-2
+	1000 Miles!
+	Mazda Cosmo Sport (L10A) '67
+	A-2
+	Mazda Club "RE"
+	Nissan Skyline 2000GT-B (S54A) '67
+	A-2
+	FR Challenge
+	Volkswagen Golf I GTI '76
+	A-2
+	Volkswagen GTI Cup
+	Alfa Romeo Giulia Sprint GTA 1600 '65
+	A-2
+	Alfa Romeo GTA Cup
+	Marcos Mini Marcos GT '70
+	A-2
+	Mini Mini Sports Meeting
+	Nissan Skyline Hardtop 2000GT-R (KPGC10) '70
+	A-2
+	Japanese 70's Classics
+	Lotus Elan S1 '62
+	A-2
+	Lotus Classics
+	Pontiac Sunfire GXP Concept '02
+	A-2
+	Domestic Class A Licence (Bronze)
+	Toyota Vitz RS Turbo '02
+	A-2
+	Vitz Race
+	Nissan Fairlady 240ZG (HS30) '71
+	A-2
+	Nissan Club "Z"
+	Alpine A310 1600VE '73
+	A-2
+	George V Rally (Easy)
+	Mazda Atenza Concept '01
+	A-2
+	FF Challenge
+	Renault Avantime '02
+	A-2
+	Renault Megane Cup
+	Audi Quattro '82
+	A-2
+	Audi A3 Cup
+	BMW 2002 Turbo '73
+	A-2
+	BMW 1 Series Trophy
+	MGF '97
+	A-2
+	MG Festival
+	Mazda Wedge '03
+	A-2
+	Domestic Class B Licence (Silver)
+	Lotus Elise Type 72 '01
+	A-2
+	Lotus Elise Trophy
+	Lotus Europa Special '71
+	A-2
+	British Lightweight
+	Alpine A110 1600S '73
+	A-2
+	Albine Cup
+	Ginetta G4 '64
+	A-2
+	Lightweight K Cup
+	Renault 5 Turbo '80
+	A-2
+	Tour de Tahiti (Easy)
+	Chrysler Prowler '02
+	A-2
+	Spider & Roadster
+	Suzuki Concept-S2 '03
+	A-2
+	Suzuki K-Cup
+	 B-1
+	 
+	 
+	Mitsubishi Pajero Evolution Rally Raid Car '03
+	B-1
+	Rally Yosemite II (Hard)
+	Mitsubishi Pajero Rally Raid Car '85
+	B-1
+	Tour de Tahiti (Hard)
+	Mitsubishi Lancer 1600 GSR Rally Car '74
+	B-1
+	Mitsubishi Evolution Meeting
+	Land Rover Range Stormer Concept '04
+	B-1
+	Rally Yosemite I (Easy)
+	Mercedes-Benz 300 SL Coupe '54
+	B-1
+	Mercedes-Benz SL Challenge
+	Nissan mm-R Cup Car '01
+	B-1
+	Nissan March Brothers
+	Chevrolet Camaro IROC-Z Concept '88
+	B-1
+	Chevrolet Camaro Meeting
+	DMC DeLorean S2 '04
+	B-1
+	Missions 1-10 (The Pass)
+	Honda Mugen MOTUL Civic Si Race Car '87
+	B-1
+	Honda Civic Race
+	Sileighty '98
+	B-1
+	Nissan Silvia Sisters
+	Mazda Mazdaspeed Atenza '05
+	B-1
+	clubman cup
+	Mitsubishi CZ-3 Tarmac '01
+	B-1
+	Rally Swiss Alps (Easy)
+	Dome Zero '78
+	B-1
+	International Class A License (Gold)
+	Hyundai HCD6 '01
+	B-1
+	Rally Yosemite II (Easy)
+	Pontiac Solstice Coupe Concept '02
+	B-1
+	Super License (Silver)
+	Ford RS200 '84
+	B-1
+	Rally Grand Canyon (Easy)
+	Lotus Esprit Turbo HC '87
+	B-1
+	MR Challenge
+	Toyota RSC '01
+	B-1
+	Whistler Ice Race (Easy)
+	Jaguar E-Type Coupe '61
+	B-1
+	British GT Car Cup
+	Infiniti FX45 Concept '02
+	B-1
+	Rally de Chamonix (Easy)
+	Mazda RX-8 Concept (Type I) '01
+	B-1
+	Tsukuba Wet Race (Easy)
+	Nismo 270R '94
+	B-1
+	International Class A License (Bronze)
+	Mazda RX-8 Concept (Type II) '01
+	B-1
+	International Class B License (Silver)
+	Hyundai Clix '01
+	B-1
+	Hyundai Sports Festival
+	Chevrolet Silverado SST Concept '02
+	B-1
+	Sports Truck Race
+	Dodge Charger Super Bee 426 Hemi '71
+	B-1
+	New York City 200 miles
+	Nissan Gran Turismo Skyline GT-R (Pace Car) '01
+	B-1
+	Real Circuit Tours
+	Shelby Mustang GT350R '65
+	B-1
+	Shelby Cobra Cup
+	Chevrolet Chevelle SS 454 '70
+	B-1
+	Muscle Car Championship
+	Mercury Cougar XR-7 '67
+	B-1
+	Super Licence (Bronze)
+	Suzuki GSX-R/4 '01
+	B-1
+	Suzuki Concepts
+	Honda NSX-R Concept '01
+	B-1
+	Race of NA Sports
+	 B-2
+	 
+	 
+	Nismo GT-R LM Road Going Version '95
+	B-2
+	Nissan Race of Red Emblem
+	Nissan 240RS Rally Car '85
+	B-2
+	Rally Swiss Alps (Hard)
+	Toyota Celica GT-FOUR Rally Car (ST185) '95
+	B-2
+	Rally Yosemite II (Normal)
+	Mazda Atenza / 6 Touring Car '02
+	B-2
+	Tsukuba Wet Race (Normal)
+	Nismo 400R '96
+	B-2
+	Japanese 90's Challenge
+	Renault Lutecia Renault Sport Trophy V6 24V Race Car '00
+	B-2
+	Renault Clio Trophy
+	Mitsubishi Lancer Evolution IV Rally Car '97
+	B-2
+	Whistler Ice Race (Normal)
+	Toyota Celica GT-FOUR Rally Car (ST205) '95
+	B-2
+	Rally Swiss Alps (Normal)
+	Subaru Impreza Rally Car '99
+	B-2
+	Rally Yosemite I (Normal)
+	Subaru Impreza Rally Car '01
+	B-2
+	Rally de Chamonix (Normal)
+	Jensen Interceptor MkIII '74
+	B-2
+	International Class B License (Gold)
+	Subaru Impreza Rally Car Prototype '01
+	B-2
+	Rally de Capri (Normal)
+	Lancia Delta HF Integrale Rally Car '92
+	B-2
+	Rally de Umbria (Normal)
+	Ford Escort Rally Car '98
+	B-2
+	Tour de Tahiti (Normal)
+	Mitsubishi CZ-3 Tarmac Rally Car '02
+	B-2
+	Rally Grand Canyon (Normal)
+	Mitsubishi Starion 4WD Rally Car '84
+	B-2
+	Rally Grand Canyon (Hard)
+	BMW M3 GTR '03
+	B-2
+	BMW Club "M"
+	Opera Performance S2000 '04
+	B-2
+	Polyphony Digital Cup
+	Mitsubishi HSR-II Concept '89
+	B-2
+	Japanese 80's Festival
+	Aston Martin DB9 Coupe '03
+	B-2
+	Aston Martin Festival
+	Toyota Motor Triathlon Race Car '04
+	B-2
+	4WD Challenge
+	Honda HSC "The 37th Tokyo Motor Show Concept Car" '03
+	B-2
+	Honda Type R Meeting
+	Honda Dualnote '01
+	B-2
+	Domestic Class A Licence (Silver)
+	Plymouth Superbird '70
+	B-2
+	Old Muscle Car Championship
+	Nissan GT-R Concept (TokyoShow) '01
+	B-2
+	International Class A License (Silver)
+	Mazda BP FALKEN RX-7 (D1GP) '03
+	B-2
+	Race of Turbo Sport
+	Lancia Stratos Rally Car '77
+	B-2
+	Rally de Chamonix (Hard)
+	 C-1
+	 
+	 
+	Toyota Altezza Touring Car '01
+	C-1
+	Toyota Altezza Race
+	AMG Mercedes 190 E 2.5 - 16 Evolution II Touring Car '92
+	C-1
+	Schwarzwald League B
+	Jay Leno Tank Car '03
+	C-1
+	Mission 11-20 (3 Lap Battle)
+	Opel Calibra Touring Car '94
+	C-1
+	Opel Speedster Trophy
+	Alfa Romeo 155 2.5 V6 TI '93
+	C-1
+	La Festa Italiana
+	Nissan Gran Turismo Skyline GT-R '01
+	C-1
+	Domestic Class A Licence (Gold)
+	Dodge Viper GTSR Concept '00
+	C-1
+	Chrysler Crossfire Trophy
+	Honda NSX-R Prototype LM Road Car '02
+	C-1
+	Motegi 8 hours Endurance
+	Ford GT '02
+	C-1
+	Tsukuba Wet Race (Hard)
+	Nike One 2022
+	C-1
+	International Class B License (Bronze)
+	Nike One 2022
+	C-1
+	Saleen S7 Club
+	Subaru Impreza Super Touring Car '01
+	C-1
+	Subaru Stars of Pleiades
+	Mitsubishi FTO Super Touring Car '97
+	C-1
+	Tokyo R246 300 km
+	Cizeta V16T '94
+	C-1
+	Supercar Festival
+	RUF CTR Yellow Bird '87
+	C-1
+	Boxer Spirit
+	Renault 5 Maxi Turbo Rally Car '85
+	C-1
+	George V Rally (Normal)
+	Peugeot 205 Turbo 16 Rally Car '85
+	C-1
+	Peugeot 206 Cup
+	Ford GT '05
+	C-1
+	Premium Sports Lounge
+	Toyota RSC Rally Raid Car '02
+	C-1
+	Rally de Capri (Easy)
+	Ford RS200 Rally Car '85
+	C-1
+	Rally de Capri (Hard)
+	Audi Le Mans Quattro '03
+	C-1
+	Audi Tourist Trophy
+	Lancia Delta S4 Rally Car '85
+	C-1
+	Rally de Umbria (Hard)
+	Peugeot 205 Turbo 16 Evolution 2 Rally Car '86
+	C-1
+	George V Rally (Hard)
+	 C-2
+	 
+	 
+	Mercedes-Benz CLK Touring Car '00
+	C-2
+	Mercedes-Benz Legend of Silver Arrow
+	Lister Storm V12 Race Car '99
+	C-2
+	Suzuka 1000 km
+	BMW M3 GTR Race Car '01
+	C-2
+	Schwarzwald Liga A
+	Nissan Motul Pitwork Z (JGTC) '04
+	C-2
+	All Japan GT Championship
+	Audi Abt Audi TT-R Touring Car '02
+	C-2
+	Nürburgring 4 hours Endurance
+	Nissan Calsonic Skyline GT-R Race Car '93
+	C-2
+	Tsukuba 9 hours Endurance
+	Mazda RX-8 Concept LM Race Car '01
+	C-2
+	Mazda RX-8 Cup
+	Mazda RX-7 LM Race Car '01
+	C-2
+	Roadster 4 hours Endurance
+	Honda NSX-R Prototype LM Race Car '02
+	C-2
+	Super Speedway 150 Miles
+	Volkswagen W12 Nardo Concept '01
+	C-2
+	Like the Wind
+	Nissan Option Stream Z '04
+	C-2
+	Tuning Car Championship
+	Ford GT40 Race Car '69
+	C-2
+	Laguna Seca 200 miles
+	Cadillac Cien '02
+	C-2
+	Rally de Umbria (Easy)
+	 D-1
+	 
+	 
+	Jaguar XJ220 LM Race Car '01
+	D-1
+	Pan Euro Championship
+	Chevrolet Camaro LM Race Car '01
+	D-1
+	Stars & Stripes
+	Nissan 350Z / Fairlady Z Concept LM Race Car '02
+	D-1
+	Japan Championship
+	Ford GT LM Race Car Spec II '04
+	D-1
+	Gran Turismo World Championship
+	Ford GT LM Race Car '02
+	D-1
+	Infineon World Sports Car Racing
+	Pagani Zonda LM Race Car '01
+	D-1
+	Missions 21-24 (Slipstream Battle)
+	Nissan GT-R Concept LM Race Car '02
+	D-1
+	Dream Car Championship
+	BMW McLaren F1 GTR Race Car '97
+	D-1
+	Gran Turismo All Stars
+	TVR Cerbera Speed ​​12 '00
+	D-1
+	TVR Blackpool Racers
+	Chevrolet Corvette Z06 (C2) Race Car '63
+	D-1
+	Chevrolet Corvette Festival
+	 D-2
+	 
+	 
+	AMG Mercedes CLK-GTR Race Car '98
+	D-2
+	Deutsche Touring Car Meisterschaft
+	Toyota 7 Race Car '70
+	D-2
+	Missions 25-29 (One Lap Magic)
+	Bentley Speed 8 Race Car '03
+	D-2
+	Sarthe Circuit 24 Hours II
+	Polyphony Digital Formula Gran Turismo '04
+	D-2
+	Nürburgring 24 hours Endurance
+	Audi R8 Race Car '01
+	D-2
+	Sarthe Circuit 24 Hours I
+	Nissan R89C Race Car '89
+	D-2
+	Missions 30-34 (One Lap Magic)
+	Nissan R92CP Race Car '92
+	D-2
+	Fuji 1000km
+	Sauber Mercedes C 9 Race Car '89
+	D-2
+	Formula GT
+	Suzuki Escudo Dirt Trial Car '98
+	D-2
+	Rally Yosemite I (Hard)
+	Minolta Toyota 88C-V Race Car '89
+	D-2
+	El Capitan 200 miles
+	
+
+Other Tunes
+All of my tunes were moved to this doc instead.

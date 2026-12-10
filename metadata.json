@@ -1,0 +1,6 @@
+{
+  "name": "GT4 B-Spec Career",
+  "description": "A Gran Turismo 4 inspired B-Spec career & roguelike racing management game with real tuning physics, rotating used car market, and bilingual IT/EN support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
