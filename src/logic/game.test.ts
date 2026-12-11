@@ -10,9 +10,11 @@ import { parseCarsSpreadsheet } from './csvParser';
 import { evaluateRaceDebrief } from './debrief';
 import { createOwnedCarInstance, generateUsedListings, isInviteActive } from './market';
 import {
+  computeLapSpeedProfile,
   createDefaultCarSetup,
   evaluateVehicleDynamics,
   resolveSetupUnlockFlags,
+  sampleLapProfileAtTime,
 } from './physics';
 import {
   abandonChampionship,
@@ -545,5 +547,117 @@ test('Phase 1 unified physics engine coherently evaluates aero, gearing, brake b
   assert.equal(migrated.career.garage[0].setup?.finalDriveRatio, 3.7);
   assert.deepEqual(migrated.career.garage[0].savedSetups, []);
 });
+
+test('simulation distinguishes slightly stronger vs vastly stronger cars in finish gaps, lap pace, and mistake recovery', () => {
+  const baseCareer = createNewCareer();
+  const sundayCup = getEventById('beg_sunday_cup')!;
+  const cleanRolls = { weather: 0.9, mistake: 0.99, variance: 0.5, prizeCar: 0.9 };
+  const mistakeRolls = { weather: 0.9, mistake: 0.0, variance: 0.5, prizeCar: 0.9 };
+
+  // Slightly stronger roadster (~336 PP vs max rival 322 PP)
+  const mx5 = createOwnedCarInstance('mazda_mx5_na_89', 1, true, 100, 100);
+  const mx5Career: CareerState = {
+    ...baseCareer,
+    garage: [mx5],
+    activeCarInstanceId: mx5.instanceId,
+  };
+  const mx5Out = simulateEventStage(mx5Career, sundayCup, 1, 'standard', cleanRolls);
+  const mx5P2Gap = mx5Out.result.competitors[1].gapSeconds;
+  assert.equal(mx5Out.result.position, 1);
+  assert.ok(mx5P2Gap > 0.3 && mx5P2Gap < 6, `Expected tight P2 gap for MX-5, got ${mx5P2Gap}s`);
+
+  // Vastly stronger supercar (~560+ PP vs max rival 322 PP)
+  const fordGt = createOwnedCarInstance('ford_gt_05', 1, false, 100, 100);
+  const fordCareer: CareerState = {
+    ...baseCareer,
+    garage: [fordGt],
+    activeCarInstanceId: fordGt.instanceId,
+  };
+  const fordOut = simulateEventStage(fordCareer, sundayCup, 1, 'standard', cleanRolls);
+  const fordP2Gap = fordOut.result.competitors[1].gapSeconds;
+  assert.equal(fordOut.result.position, 1);
+  assert.ok(fordP2Gap > mx5P2Gap * 3, `Expected vastly larger P2 gap for Ford GT (${fordP2Gap}s vs ${mx5P2Gap}s)`);
+
+  const mx5PlayerPace = mx5Out.result.competitors[0].lapStrengths[1];
+  const fordPlayerPace = fordOut.result.competitors[0].lapStrengths[1];
+  assert.ok(fordPlayerPace > mx5PlayerPace, 'Vastly stronger car should have higher relative lap strength');
+
+  // Mistake recovery: slightly stronger car drops out of P1, vastly stronger supercar loses time yet still wins
+  const mx5Mistake = simulateEventStage(mx5Career, sundayCup, 1, 'overtake', mistakeRolls);
+  assert.equal(mx5Mistake.result.hadMistakeOrDnf, true);
+  assert.ok(mx5Mistake.result.position > 1, 'Close car should lose P1 after an on-track spin');
+
+  const fordMistake = simulateEventStage(fordCareer, sundayCup, 1, 'overtake', mistakeRolls);
+  assert.equal(fordMistake.result.hadMistakeOrDnf, true);
+  assert.equal(fordMistake.result.position, 1, 'Vastly superior car should recover from a single spin vs 322 PP rivals');
+  assert.ok(
+    fordMistake.result.competitors[1].gapSeconds < fordP2Gap,
+    'Spin should still trim the winning margin compared to a clean run',
+  );
+});
+
+test('corner physics slows cars before corners, differentiates grip/braking, and maps time non-linearly', () => {
+  const tsukuba = getTrackById('tsukuba');
+  const tsukubaGeo = buildTrackGeometry(tsukuba);
+
+  const streetProfile = computeLapSpeedProfile({
+    track: tsukuba,
+    geometry: tsukubaGeo,
+    topSpeedKmh: 230,
+    accelScore: 68,
+    midCornerGrip: 92,
+    brakingStability: 68,
+    cornerExitTraction: 92,
+  });
+
+  const highGripProfile = computeLapSpeedProfile({
+    track: tsukuba,
+    geometry: tsukubaGeo,
+    topSpeedKmh: 230,
+    accelScore: 68,
+    midCornerGrip: 118,
+    brakingStability: 90,
+    cornerExitTraction: 112,
+  });
+
+  // 1. Cars genuinely slow down for corners and trigger braking zones before bends
+  assert.ok(streetProfile.maxStraightSpeedKmh > streetProfile.minCornerSpeedKmh * 1.6);
+  assert.ok(streetProfile.samples.some((s) => s.isBraking), 'Must compute braking zones approaching turns');
+
+  // 2. Higher grip and stronger brakes yield higher apex speed and faster lap time
+  assert.ok(highGripProfile.minCornerSpeedKmh > streetProfile.minCornerSpeedKmh);
+  assert.ok(highGripProfile.lapTimeSec < streetProfile.lapTimeSec);
+
+  // 3. Non-linear time-to-distance: ds/dt is substantially smaller in corners than on straights
+  const step = 0.01;
+  let minSpeedSample = Infinity;
+  let maxSpeedSample = 0;
+  let minDistStep = Infinity;
+  let maxDistStep = 0;
+  for (let t = 0; t < 0.99; t += step) {
+    const a = sampleLapProfileAtTime(streetProfile, t);
+    const b = sampleLapProfileAtTime(streetProfile, t + step);
+    const ds = b.distanceLaps - a.distanceLaps;
+    if (a.speedKmh < minSpeedSample) {
+      minSpeedSample = a.speedKmh;
+      minDistStep = ds;
+    }
+    if (a.speedKmh > maxSpeedSample) {
+      maxSpeedSample = a.speedKmh;
+      maxDistStep = ds;
+    }
+  }
+  assert.ok(maxDistStep > minDistStep * 1.5, 'Car must cover far less track distance per unit time in tight corners');
+
+  // 4. Smooth wrap-around across start/finish line (including negative grid offset)
+  const neg = sampleLapProfileAtTime(streetProfile, -0.02);
+  const start = sampleLapProfileAtTime(streetProfile, 0);
+  const lapEnd = sampleLapProfileAtTime(streetProfile, 1);
+  assert.ok(neg.distanceLaps < 0 && neg.distanceLaps > -0.05);
+  assert.equal(start.distanceLaps, 0);
+  assert.equal(lapEnd.distanceLaps, 1);
+});
+
+
 
 

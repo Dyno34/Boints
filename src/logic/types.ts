@@ -463,6 +463,20 @@ export interface VehicleDynamicsSnapshot {
   turboLagPenalty: number; // 0 .. 25
 }
 
+export interface LapSpeedSample {
+  s: number; // [0, 1)
+  speedKmh: number;
+  timeFraction: number; // [0, 1) frazione cumulativa del tempo sul giro
+  isBraking: boolean;
+}
+
+export interface LapSpeedProfile {
+  lapTimeSec: number;
+  minCornerSpeedKmh: number;
+  maxStraightSpeedKmh: number;
+  samples: LapSpeedSample[];
+}
+
 // Scheletro stile di guida AI (Fase 4 simulatore multi-agente)
 export type AiDrivingStyle =
   | 'late_braker'
@@ -524,6 +538,7 @@ export interface RaceCompetitorResult {
   lapStrengths: number[];
   carId?: string;
   aiStyle?: AiDrivingStyle;
+  rivalPp?: number;
 }
 
 export interface RaceResult {

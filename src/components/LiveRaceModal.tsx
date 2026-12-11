@@ -14,6 +14,11 @@ import {
 import { getCarById } from '../data/carsCatalog';
 import { getTrackById } from '../data/tracks';
 import { Dictionary } from '../i18n/dictionary';
+import {
+  computeLapSpeedProfile,
+  deriveRivalPhysicsInputs,
+  sampleLapProfileAtTime,
+} from '../logic/physics';
 import { RaceSimulationOutput } from '../logic/simulation';
 import { buildTrackGeometry, sampleTrackAt } from '../logic/trackGeometry';
 import {
@@ -251,26 +256,72 @@ export function LiveRaceModal({
   const visualLaps = Math.max(2, Math.min(3, result.laps));
   const tendency = result.debrief.tendency;
 
-  // Calcola a ogni frame posizione (x, y), angolo di imbardata, distacchi e classifica live di tutte e 6 le auto
+  // Profili fisici velocità-tempo lungo il giro reale per il giocatore e per ciascuno dei 5 rivali
+  const carLapProfiles = useMemo(() => {
+    const fallbackPlayer = deriveRivalPhysicsInputs(400, result.isWetRace, effectiveSurface, 1);
+    const snap = result.dynamicsSnapshot;
+    const playerProfile = computeLapSpeedProfile({
+      track,
+      geometry,
+      topSpeedKmh: snap?.realTopSpeedKmh ?? fallbackPlayer.topSpeedKmh,
+      accelScore: snap?.accelerationScore ?? fallbackPlayer.accelScore,
+      midCornerGrip: snap?.midCornerGrip ?? fallbackPlayer.midCornerGrip,
+      brakingStability: snap?.brakingStability ?? fallbackPlayer.brakingStability,
+      cornerExitTraction: snap?.cornerExitTraction ?? fallbackPlayer.cornerExitTraction,
+      turboLagPenalty: snap?.turboLagPenalty ?? 0,
+      isWetRace: result.isWetRace,
+    });
+
+    const byId: Record<string, ReturnType<typeof computeLapSpeedProfile>> = {
+      player: playerProfile,
+    };
+
+    result.competitors.forEach((comp, idx) => {
+      if (comp.isPlayer) return;
+      const matchedRival = event.rivals.find((r) => r.name === comp.name);
+      const rivalPp = comp.rivalPp ?? matchedRival?.pp ?? 350;
+      byId[comp.id] = computeLapSpeedProfile({
+        track,
+        geometry,
+        ...deriveRivalPhysicsInputs(rivalPp, result.isWetRace, effectiveSurface, idx),
+      });
+    });
+
+    return { playerProfile, byId };
+  }, [
+    effectiveSurface,
+    event.rivals,
+    geometry,
+    result.competitors,
+    result.dynamicsSnapshot,
+    result.isWetRace,
+    track,
+  ]);
+
+  const effectiveSecPerLap = carLapProfiles.playerProfile.lapTimeSec;
+
+  // Calcola a ogni frame posizione (x, y), velocità istantanea, angolo di imbardata, distacchi e classifica live
   const frameState = useMemo(() => {
     const startSample = sampleTrackAt(geometry, 0);
     const tNorm = clamp(progress, 0, 1);
 
     const cars = result.competitors.map((comp, idx) => {
-      // Sfalsamento iniziale in griglia (t=0) che converge verso i distacchi finali esatti al traguardo (t=1)
-      const gridOffset = -0.028 * (idx + (comp.isPlayer ? 0.5 : 0));
-      const finishOffset = -(comp.gapSeconds * 0.017);
-      const baseProgress =
-        gridOffset * (1 - easeInOut(tNorm)) +
+      const profile = carLapProfiles.byId[comp.id] ?? carLapProfiles.playerProfile;
+      // Progresso in "giri temporali": in griglia sfalsato (t=0) e convergente al distacco cronometrico esatto al traguardo (t=1)
+      const gridTimeOffset = -0.018 * idx;
+      const finishTimeOffset = -(comp.gapSeconds / effectiveSecPerLap);
+      const baseTimeProgress =
+        gridTimeOffset * (1 - easeInOut(tNorm)) +
         tNorm * visualLaps +
-        finishOffset * Math.pow(tNorm, 1.15);
+        finishTimeOffset * Math.pow(tNorm, 1.15);
+
+      const preSample = sampleLapProfileAtTime(profile, baseTimeProgress);
+      const sampleAtBase = sampleTrackAt(geometry, preSample.distanceLaps);
 
       // Inviluppo a campana (0 all'inizio e alla bandiera a scacchi) per animare sorpassi e perdite di settore senza alterare il risultato finale
       const battleEnvelope = Math.sin(Math.PI * tNorm);
-      const lapPhase = baseProgress * Math.PI * 2;
-      let sectorWave = 0;
-
-      const sampleAtBase = sampleTrackAt(geometry, baseProgress);
+      const lapPhase = preSample.distanceLaps * Math.PI * 2;
+      let sectorTimeWave = 0;
 
       // Modulazione fisica laterale e di imbardata per la vettura del giocatore
       let lateralOffset = 0;
@@ -287,23 +338,23 @@ export function LiveRaceModal({
         if (tendency === 'understeer') {
           // Sottosterzo: spinge il muso verso l'esterno in percorrenza curva e perde scorrevolezza
           lateralOffset = outwardDir * cornerIntensity * 6.4;
-          sectorWave -= cornerIntensity * 0.012 * battleEnvelope;
+          sectorTimeWave -= cornerIntensity * 0.011 * battleEnvelope;
         } else if (tendency === 'oversteer') {
           // Sovrasterzo: rileva l'uscita di curva (dove la curvatura cala) e applica scodata + angolo di controsterzo
-          const ahead = sampleTrackAt(geometry, baseProgress + 0.025);
+          const ahead = sampleTrackAt(geometry, preSample.distanceLaps + 0.025);
           const exitSignal = clamp((sampleAtBase.absCurvature - ahead.absCurvature) * 90, 0, 1);
           const snapIntensity = Math.max(cornerIntensity * 0.65, exitSignal);
           const wobble = prefersReducedMotion ? 0.4 : Math.sin(tNorm * 64) * 0.5 + 0.5;
           lateralOffset = outwardDir * snapIntensity * (3.2 + wobble * 2.8);
           yawExtraDeg = prefersReducedMotion ? 0 : turnSign * snapIntensity * (18 + wobble * 14);
-          sectorWave -= exitSignal * 0.014 * battleEnvelope;
+          sectorTimeWave -= exitSignal * 0.013 * battleEnvelope;
         } else if (tendency === 'power_deficit') {
           // Deficit motore: tiene bene la corda in curva ma perde metri progressivamente sui rettilinei
           lateralOffset = -outwardDir * cornerIntensity * 1.2;
           if (sampleAtBase.sectorType === 'straight') {
-            sectorWave -= 0.018 * battleEnvelope;
+            sectorTimeWave -= 0.016 * battleEnvelope;
           } else {
-            sectorWave += 0.006 * battleEnvelope;
+            sectorTimeWave += 0.006 * battleEnvelope;
           }
         } else if (tendency === 'driver_limit') {
           // Pilota al limite: sbavature e leggere correzioni di traiettoria in ingresso curva
@@ -313,7 +364,7 @@ export function LiveRaceModal({
         } else {
           // Assetto bilanciato: chiude pulito alla corda mantenendo il passo ideale
           lateralOffset = -outwardDir * cornerIntensity * 1.5;
-          sectorWave += 0.005 * battleEnvelope;
+          sectorTimeWave += 0.004 * battleEnvelope;
         }
 
         // Evento visibile di testacoda a metà gara se la simulazione ha registrato un errore
@@ -321,7 +372,7 @@ export function LiveRaceModal({
           const spinProg = (tNorm - 0.48) / 0.16;
           const spinBell = Math.sin(Math.PI * spinProg);
           isSpinningNow = true;
-          sectorWave -= 0.045 * spinBell;
+          sectorTimeWave -= 0.042 * spinBell;
           lateralOffset += outwardDir * 7.5 * spinBell;
           if (!prefersReducedMotion) {
             yawExtraDeg += spinProg * 360;
@@ -331,11 +382,13 @@ export function LiveRaceModal({
         // I 5 rivali corrono su corsie leggermente sfalsate così i pallini restano sempre distinguibili
         const laneOffset = ((idx % 3) - 1) * 1.8;
         lateralOffset = laneOffset;
-        sectorWave = Math.sin(lapPhase + idx * 1.4) * 0.009 * battleEnvelope;
+        sectorTimeWave = Math.sin(lapPhase + idx * 1.4) * 0.008 * battleEnvelope;
       }
 
-      // Converte l'avanzamento finale in coordinate SVG (x, y) applicando l'offset lungo la normale
-      const finalS = baseProgress + sectorWave;
+      // Converte il progresso temporale nel vero avanzamento spaziale non lineare (rallentando prima e dentro le curve)
+      const timeProgress = baseTimeProgress + sectorTimeWave;
+      const sampled = sampleLapProfileAtTime(profile, timeProgress);
+      const finalS = sampled.distanceLaps;
       const sWrapped = ((finalS % 1) + 1) % 1;
       const sample = sampleTrackAt(geometry, sWrapped);
       const px = sample.x + sample.nx * lateralOffset;
@@ -344,7 +397,10 @@ export function LiveRaceModal({
 
       return {
         competitor: comp,
+        timeProgress,
         raceProgress: finalS,
+        speedKmh: sampled.speedKmh,
+        isBrakingNow: sampled.isBraking,
         sample,
         x: px,
         y: py,
@@ -353,15 +409,15 @@ export function LiveRaceModal({
       };
     });
 
-    // Ordina la classifica live istantanea (o aggancia quella finale esatta al 99.5%+)
+    // Ordina la classifica live istantanea sui distacchi temporali (o aggancia quella finale esatta al 99.5%+)
     const liveStandings = [...cars].sort((a, b) => {
       if (tNorm >= 0.995) {
         return a.competitor.finalPosition - b.competitor.finalPosition;
       }
-      return b.raceProgress - a.raceProgress;
+      return b.timeProgress - a.timeProgress;
     });
 
-    const leaderProgress = liveStandings[0]?.raceProgress ?? 0;
+    const leaderTimeProgress = liveStandings[0]?.timeProgress ?? 0;
     const playerEntry = cars.find((c) => c.competitor.isPlayer) ?? cars[0];
     const playerLiveRank =
       tNorm >= 0.995
@@ -371,7 +427,10 @@ export function LiveRaceModal({
     const playerLiveGapSec =
       tNorm >= 0.995
         ? playerEntry.competitor.gapSeconds
-        : Math.max(0, Number(((leaderProgress - playerEntry.raceProgress) * 52).toFixed(2)));
+        : Math.max(
+            0,
+            Number(((leaderTimeProgress - playerEntry.timeProgress) * effectiveSecPerLap).toFixed(2)),
+          );
 
     const currentLap =
       tNorm >= 0.995 ? result.laps : Math.min(result.laps, Math.floor(tNorm * result.laps) + 1);
@@ -383,9 +442,20 @@ export function LiveRaceModal({
       playerEntry,
       playerLiveRank,
       playerLiveGapSec,
+      playerSpeedKmh: playerEntry.speedKmh,
+      playerIsBraking: playerEntry.isBrakingNow,
       currentLap,
     };
-  }, [geometry, prefersReducedMotion, progress, result, tendency, visualLaps]);
+  }, [
+    carLapProfiles,
+    effectiveSecPerLap,
+    geometry,
+    prefersReducedMotion,
+    progress,
+    result,
+    tendency,
+    visualLaps,
+  ]);
 
   const playerSector = frameState.playerEntry.sample.sectorType;
 
@@ -519,11 +589,18 @@ export function LiveRaceModal({
             {/* Colonna sinistra: Mappa SVG animata con 5 rivali + freccia direzionale del giocatore */}
             <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 sm:p-4">
               <div className="flex items-center justify-between gap-2 mb-2 text-xs text-slate-600 dark:text-slate-400">
-                <span className="font-semibold text-slate-800 dark:text-slate-200">
+                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
                   {track.name}
                 </span>
-                <span className="font-mono-num">
-                  {track.lengthKm} km · {track.turns} {t.turnsShortLabel} · {sectorLabel(playerSector)}
+                <span className="font-mono-num tabular-nums whitespace-nowrap">
+                  {track.lengthKm} km · {track.turns} {t.turnsShortLabel} · {sectorLabel(playerSector)} ·{' '}
+                  {Math.round(frameState.playerSpeedKmh)} km/h
+                  {frameState.playerIsBraking && !finished && (
+                    <span className="text-red-600 dark:text-red-400 font-semibold">
+                      {' '}
+                      · {t.brakingPhaseLabel}
+                    </span>
+                  )}
                 </span>
               </div>
 
@@ -596,14 +673,18 @@ export function LiveRaceModal({
                       );
                     })}
 
-                  {/* Marcatore vettura giocatore: freccia orientata secondo direzione + eventuale sbandata/testacoda */}
+                  {/* Marcatore vettura giocatore: freccia orientata secondo direzione + spia staccata / testacoda */}
                   <g
                     transform={`translate(${frameState.playerEntry.x.toFixed(2)}, ${frameState.playerEntry.y.toFixed(2)}) rotate(${frameState.playerEntry.headingDeg.toFixed(1)})`}
                   >
                     <circle
                       r="7.2"
                       fill="none"
-                      stroke={frameState.playerEntry.isSpinningNow ? '#EF4444' : '#F59E0B'}
+                      stroke={
+                        frameState.playerEntry.isSpinningNow || frameState.playerEntry.isBrakingNow
+                          ? '#EF4444'
+                          : '#F59E0B'
+                      }
                       strokeWidth="1.5"
                       opacity="0.85"
                     />
@@ -697,8 +778,8 @@ export function LiveRaceModal({
                           0,
                           Number(
                             (
-                              (frameState.liveStandings[0].raceProgress - entry.raceProgress) *
-                              52
+                              (frameState.liveStandings[0].timeProgress - entry.timeProgress) *
+                              effectiveSecPerLap
                             ).toFixed(2),
                           ),
                         );

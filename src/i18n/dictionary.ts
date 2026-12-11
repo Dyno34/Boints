@@ -194,6 +194,7 @@ export interface Dictionary {
   sectorStraight: string;
   sectorMediumCorner: string;
   sectorTightCorner: string;
+  brakingPhaseLabel: string;
   playerMarkerLabel: string;
   rivalsMarkerLabel: string;
   lapCounterLabel: string;
@@ -428,6 +429,7 @@ const IT: Dictionary = {
   sectorStraight: 'Rettilineo',
   sectorMediumCorner: 'Curva media',
   sectorTightCorner: 'Curva stretta',
+  brakingPhaseLabel: 'Frenata',
   playerMarkerLabel: 'La tua auto',
   rivalsMarkerLabel: 'Rivali',
   lapCounterLabel: 'Giro',
@@ -660,6 +662,7 @@ const EN: Dictionary = {
   sectorStraight: 'Straight',
   sectorMediumCorner: 'Medium corner',
   sectorTightCorner: 'Tight corner',
+  brakingPhaseLabel: 'Braking',
   playerMarkerLabel: 'Your car',
   rivalsMarkerLabel: 'Rivals',
   lapCounterLabel: 'Lap',

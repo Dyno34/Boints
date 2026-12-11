@@ -3,6 +3,8 @@ import {
   CarSetup,
   CarSpec,
   EffectiveCarStats,
+  LapSpeedProfile,
+  LapSpeedSample,
   OwnedCar,
   PaceRisk,
   SetupUnlockFlags,
@@ -490,3 +492,226 @@ export function evaluateVehicleDynamics(input: VehicleDynamicsInput): VehicleDyn
     turboLagPenalty,
   };
 }
+
+export interface LapSpeedInput {
+  track: TrackDef;
+  geometry: TrackGeometry;
+  topSpeedKmh: number;
+  accelScore: number;
+  midCornerGrip: number;
+  brakingStability: number;
+  cornerExitTraction: number;
+  turboLagPenalty?: number;
+  isWetRace?: boolean;
+}
+
+/**
+ * Risolutore fisico di curva/rettilineo su geometria reale del tracciato:
+ * 1) calcola la velocità limite laterale in ogni stazione in base alla curvatura |k| e al grip;
+ * 2) propaga in avanti i limiti di accelerazione in uscita di curva;
+ * 3) propaga all'indietro le zone di frenata in ingresso curva (rallentamento prima della corda);
+ * 4) integra il tempo cumulativo per mappare fedelmente spazio <-> tempo sul giro.
+ */
+export function computeLapSpeedProfile(input: LapSpeedInput): LapSpeedProfile {
+  const {
+    track,
+    geometry,
+    topSpeedKmh,
+    accelScore,
+    midCornerGrip,
+    brakingStability,
+    cornerExitTraction,
+    turboLagPenalty = 0,
+    isWetRace = false,
+  } = input;
+
+  const samples = geometry.samples;
+  const n = Math.max(1, samples.length);
+  const trackMeters = Math.max(800, track.lengthKm * 1000);
+  // Scala fisica calibrata per zone di staccata/accelerazione realistiche su circuiti SVG schematici
+  const physicsLapMeters = clamp(trackMeters, 1800, 6500);
+  const dsPhysics = physicsLapMeters / n;
+  const dsTiming = trackMeters / n;
+
+  const topSpeedMs = clamp(topSpeedKmh, 110, 410) / 3.6;
+  const surfaceFactor =
+    track.surface === 'snow' ? 0.78 : track.surface === 'dirt' ? 0.84 : isWetRace ? 0.9 : 1.0;
+  const gripNorm = clamp((midCornerGrip / 100) * surfaceFactor, 0.42, 1.45);
+
+  const vLimit: number[] = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const kappa = samples[i].absCurvature;
+    if (kappa <= 0.0045) {
+      vLimit[i] = topSpeedMs;
+    } else {
+      const vCornerMs = Math.sqrt((18.5 * gripNorm) / Math.max(0.0022, kappa - 0.0025));
+      vLimit[i] = Math.min(topSpeedMs, Math.max(12.2, vCornerMs));
+    }
+  }
+
+  // Passaggio in avanti (2 giri completi): vincolo di accelerazione progressiva fuori dalle curve
+  const aAccelBase = clamp(
+    2.8 + (accelScore - 40) * 0.055 + (cornerExitTraction - 85) * 0.02,
+    2.2,
+    9.2,
+  );
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < n; i++) {
+      const next = (i + 1) % n;
+      const vCurr = vLimit[i];
+      const lagFactor =
+        vCurr < 28 && turboLagPenalty > 0 ? clamp(1 - turboLagPenalty * 0.012, 0.72, 1) : 1;
+      const aeroFade = clamp(1 - Math.pow(vCurr / Math.max(30, topSpeedMs), 2) * 0.55, 0.25, 1);
+      const vReach = Math.sqrt(vCurr * vCurr + 2 * aAccelBase * lagFactor * aeroFade * dsPhysics);
+      if (vReach < vLimit[next]) {
+        vLimit[next] = vReach;
+      }
+    }
+  }
+
+  // Passaggio all'indietro (2 giri completi): vincolo di frenata in avvicinamento alla curva
+  const aBrake = clamp(
+    6.0 +
+      (brakingStability - 60) * 0.08 +
+      (midCornerGrip - 90) * 0.06 -
+      (isWetRace ? 2.0 : 0) -
+      (track.surface === 'dirt' || track.surface === 'snow' ? 1.6 : 0),
+    4.0,
+    14.5,
+  );
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = n - 1; i >= 0; i--) {
+      const next = (i + 1) % n;
+      const vNext = vLimit[next];
+      const vBrakeEntry = Math.sqrt(vNext * vNext + 2 * aBrake * dsPhysics);
+      if (vBrakeEntry < vLimit[i]) {
+        vLimit[i] = vBrakeEntry;
+      }
+    }
+  }
+
+  // Integra il tempo cumulativo di percorrenza per ottenere il legame esatto tempo <-> distanza
+  const cumTime: number[] = new Array(n + 1);
+  cumTime[0] = 0;
+  let minSpeedKmh = Infinity;
+  let maxSpeedKmh = 0;
+
+  for (let i = 0; i < n; i++) {
+    const v0 = vLimit[i];
+    const v1 = vLimit[(i + 1) % n];
+    const vAvg = Math.max(10, (v0 + v1) * 0.5);
+    cumTime[i + 1] = cumTime[i] + dsTiming / vAvg;
+
+    const kmh = v0 * 3.6;
+    if (kmh < minSpeedKmh) minSpeedKmh = kmh;
+    if (kmh > maxSpeedKmh) maxSpeedKmh = kmh;
+  }
+
+  const lapTimeSec = Math.max(15, Number(cumTime[n].toFixed(2)));
+  const totalCum = Math.max(0.001, cumTime[n]);
+
+  const profileSamples: LapSpeedSample[] = samples.map((sample, i) => {
+    const vCurr = vLimit[i];
+    const vNext = vLimit[(i + 1) % n];
+    const isBraking = vNext - vCurr < -0.55;
+    return {
+      s: sample.s,
+      speedKmh: Number((vCurr * 3.6).toFixed(1)),
+      timeFraction: cumTime[i] / totalCum,
+      isBraking,
+    };
+  });
+
+  return {
+    lapTimeSec,
+    minCornerSpeedKmh: Number(minSpeedKmh.toFixed(1)),
+    maxStraightSpeedKmh: Number(maxSpeedKmh.toFixed(1)),
+    samples: profileSamples,
+  };
+}
+
+/**
+ * Stima parametri fisici coerenti per un rivale a partire dai suoi PP e da un piccolo offset di stile
+ * (alcuni avversari privilegiano l'allungo sul dritto, altri l'ingresso e la percorrenza in curva).
+ */
+export function deriveRivalPhysicsInputs(
+  pp: number,
+  isWetRace: boolean,
+  surface: SurfaceType,
+  styleSeed = 0,
+): Omit<LapSpeedInput, 'track' | 'geometry'> {
+  const safePp = clamp(pp, 220, 820);
+  const norm = (safePp - 260) / 480; // ~0 (kei) .. ~1 (prototipi)
+  const styleBias = ((styleSeed % 3) - 1) * 0.05; // -5% / 0 / +5% tra dritto e curva
+
+  const topSpeedKmh = Math.round(clamp(168 + norm * 185 + styleBias * 140, 145, 390));
+  const accelScore = Number(clamp(44 + norm * 72 + styleBias * 35, 32, 125).toFixed(1));
+  const baseSurfaceGrip =
+    surface === 'snow' ? 76 : surface === 'dirt' ? 82 : isWetRace ? 88 : 94;
+  const midCornerGrip = Number(
+    clamp(baseSurfaceGrip + norm * 28 - styleBias * 45, 58, 130).toFixed(1),
+  );
+  const brakingStability = Math.round(clamp(62 + norm * 32 - (isWetRace ? 6 : 0), 42, 96));
+  const cornerExitTraction = Number(clamp(midCornerGrip + norm * 6, 55, 130).toFixed(1));
+
+  return {
+    topSpeedKmh,
+    accelScore,
+    midCornerGrip,
+    brakingStability,
+    cornerExitTraction,
+    turboLagPenalty: 0,
+    isWetRace,
+  };
+}
+
+/**
+ * Campiona posizione sul tracciato (giri in spazio), velocità istantanea (km/h) e stato di frenata
+ * a partire dal progresso temporale normalizzato (giri in tempo).
+ */
+export function sampleLapProfileAtTime(
+  profile: LapSpeedProfile,
+  timeLaps: number,
+): { distanceLaps: number; speedKmh: number; isBraking: boolean } {
+  const samples = profile.samples;
+  const n = samples.length;
+  if (n === 0) {
+    return { distanceLaps: timeLaps, speedKmh: 120, isBraking: false };
+  }
+
+  const wholeLaps = Math.floor(timeLaps);
+  const fracTime = clamp(timeLaps - wholeLaps, 0, 0.9999999);
+
+  // Ricerca binaria dell'intervallo temporale [t0, t1) che contiene fracTime
+  let lo = 0;
+  let hi = n - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (samples[mid].timeFraction <= fracTime) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+
+  const i = lo;
+  const next = (i + 1) % n;
+  const t0 = samples[i].timeFraction;
+  const t1 = i + 1 < n ? samples[i + 1].timeFraction : 1;
+  const localRatio = clamp((fracTime - t0) / Math.max(1e-7, t1 - t0), 0, 1);
+
+  const s0 = i / n;
+  const s1 = (i + 1) / n;
+  const sWrapped = s0 + (s1 - s0) * localRatio;
+
+  const speedKmh =
+    samples[i].speedKmh + (samples[next].speedKmh - samples[i].speedKmh) * localRatio;
+  const isBraking = samples[i].isBraking;
+
+  return {
+    distanceLaps: wholeLaps + sWrapped,
+    speedKmh,
+    isBraking,
+  };
+}
+

@@ -4,7 +4,12 @@ import { LICENCE_ORDER } from '../data/licences';
 import { getTrackById } from '../data/tracks';
 import { evaluateRaceDebrief } from './debrief';
 import { createOwnedCarInstance, generateUsedListings, pickRandomPrizeCar, USED_ROTATION_DAYS } from './market';
-import { deriveTrackPhysicsProfile, evaluateVehicleDynamics } from './physics';
+import {
+  computeLapSpeedProfile,
+  deriveRivalPhysicsInputs,
+  deriveTrackPhysicsProfile,
+  evaluateVehicleDynamics,
+} from './physics';
 import { buildTrackGeometry } from './trackGeometry';
 import { computeEffectiveStats } from './tuning';
 import {
@@ -525,12 +530,37 @@ export function simulateEventStage(
     surfaceScore = handlingDelta + shiftBonus;
   }
 
-  // Modulazione fisica unificata: rapporti, stabilità staccata, trazione uscita e velocità reale
+  // Modulazione fisica unificata: profilo di velocità in curva/staccata su geometria reale + rapporti + turbo
+  const playerLapProfile = computeLapSpeedProfile({
+    track,
+    geometry: trackGeometry,
+    topSpeedKmh: dynamics.realTopSpeedKmh,
+    accelScore: dynamics.accelerationScore,
+    midCornerGrip: dynamics.midCornerGrip,
+    brakingStability: dynamics.brakingStability,
+    cornerExitTraction: dynamics.cornerExitTraction,
+    turboLagPenalty: dynamics.turboLagPenalty,
+    isWetRace,
+  });
+  const baselineLapProfile = computeLapSpeedProfile({
+    track,
+    geometry: trackGeometry,
+    ...deriveRivalPhysicsInputs(stats.pp, isWetRace, stage.surface, 1),
+  });
+  const corneringLapDelta = clamp(
+    ((baselineLapProfile.lapTimeSec - playerLapProfile.lapTimeSec) /
+      Math.max(15, baselineLapProfile.lapTimeSec)) *
+      220,
+    -28,
+    28,
+  );
+
   const gearingDelta = (dynamics.gearingMatchScore - 88) * 0.24;
   const brakingDelta = (dynamics.brakingStability - 65) * 0.14 * trackProfile.brakingDemand;
   const straightDelta = (dynamics.realTopSpeedKmh - stats.topSpeedKmh) * 0.22 * trackProfile.straightDemand;
   const lagPenaltyScore = dynamics.turboLagPenalty * 0.35 * trackProfile.lowSpeedCornerDemand;
-  const physicsNetDelta = gearingDelta + brakingDelta + straightDelta - lagPenaltyScore;
+  const physicsNetDelta =
+    corneringLapDelta + gearingDelta + brakingDelta + straightDelta - lagPenaltyScore;
 
   // Contributo del pilota (abilità, sorpasso e divario rispetto al livello consigliato)
   const driverScore =
@@ -547,7 +577,7 @@ export function simulateEventStage(
   mistakeProb = clamp(mistakeProb, 0.005, 0.55);
 
   const hadMistakeOrDnf = mistakeRoll < mistakeProb;
-  const mistakePenalty = hadMistakeOrDnf ? 42 : 0;
+  const mistakePenalty = hadMistakeOrDnf ? 48 : 0;
 
   // Confronta direttamente il punteggio prestazionale del giocatore contro i PP reali dei 5 rivali
   const deterministicSeed = typeof rolls?.variance === 'number';
@@ -569,13 +599,6 @@ export function simulateEventStage(
       score: r.pp + (deterministicSeed ? 0 : (Math.random() - 0.5) * 14),
     })),
   ].sort((a, b) => b.score - a.score);
-
-  // Un errore/testacoda impedisce comunque di chiudere al 1° posto
-  const rawPlayerIdx = raceEntries.findIndex((e) => e.isPlayer);
-  if (hadMistakeOrDnf && rawPlayerIdx === 0 && raceEntries.length >= 3) {
-    const [playerEntry] = raceEntries.splice(0, 1);
-    raceEntries.splice(2, 0, playerEntry);
-  }
 
   const fieldSize = raceEntries.length;
   const positionById: Record<string, number> = {};
@@ -647,14 +670,14 @@ export function simulateEventStage(
   let championshipFinalPosition: number | undefined;
   let isSnodoKo = false;
 
-  const fieldRivals: { id: string; name: string; carLabel: string; finalPos: number }[] = activeRivals.map(
-    (r) => ({
+  const fieldRivals: { id: string; name: string; carLabel: string; pp: number; finalPos: number }[] =
+    activeRivals.map((r) => ({
       id: r.id,
       name: r.name,
       carLabel: r.carLabel,
+      pp: r.pp,
       finalPos: positionById[r.id],
-    }),
-  );
+    }));
 
   if (event.format === 'series_top3') {
     const wasCompletedBefore = career.completedEventIds.includes(event.id);
@@ -709,12 +732,40 @@ export function simulateEventStage(
     }
   }
 
-  // Calcola i distacchi cronometrici finali coerenti col piazzamento per classifica live e risultato
-  const gapForPos = (pos: number) => {
-    if (pos === 1) return 0;
-    const baseGap = (pos - 1) * 1.18;
-    const mistakeExtra = pos === position && hadMistakeOrDnf ? 1.45 : 0;
-    return Number((baseGap + mistakeExtra).toFixed(2));
+  // Calcola i distacchi cronometrici finali proporzionali al reale divario prestazionale e alla distanza di gara
+  const rawDistanceKm = Math.max(2, stage.laps * track.lengthKm);
+  const distanceFactor = clamp(Math.pow(rawDistanceKm / 10, 0.72), 0.6, 2.8);
+  const leaderScore = raceEntries[0]?.score ?? 0;
+  const avgScore = raceEntries.reduce((sum, entry) => sum + entry.score, 0) / Math.max(1, raceEntries.length);
+
+  const scoreById: Record<string, number> = {};
+  const gapSecondsById: Record<string, number> = {};
+  let prevGap = 0;
+  raceEntries.forEach((entry, idx) => {
+    scoreById[entry.id] = entry.score;
+    if (idx === 0) {
+      gapSecondsById[entry.id] = 0;
+      prevGap = 0;
+      return;
+    }
+    const scoreDiff = Math.max(0, leaderScore - entry.score);
+    const rawGap = scoreDiff * 0.16 * distanceFactor;
+    const monotonicGap = Math.max(prevGap + 0.18, rawGap);
+    const rounded = Number(monotonicGap.toFixed(2));
+    gapSecondsById[entry.id] = rounded;
+    prevGap = rounded;
+  });
+
+  const buildLapStrengths = (score: number, seedOffset: number, isPlayerEntry: boolean): number[] => {
+    const rel = clamp(1 + (score - avgScore) / 450, 0.82, 1.28);
+    const w0 = isPlayerEntry ? -0.015 : ((seedOffset % 3) - 1) * 0.02;
+    const w1 = isPlayerEntry ? 0 : (((seedOffset + 1) % 3) - 1) * 0.02;
+    const w2 = isPlayerEntry ? 0.015 : (((seedOffset + 2) % 3) - 1) * 0.015;
+    return [
+      Number((rel + w0).toFixed(3)),
+      Number((rel + w1).toFixed(3)),
+      Number((rel + w2).toFixed(3)),
+    ];
   };
 
   // Assembla la griglia completa dei 6 concorrenti ordinata dal 1° al 6° posto
@@ -725,8 +776,8 @@ export function simulateEventStage(
       carLabel: `${carSpec.brand} ${carSpec.model}`,
       isPlayer: true,
       finalPosition: position,
-      gapSeconds: gapForPos(position),
-      lapStrengths: [0.98, 1.0, 1.02],
+      gapSeconds: gapSecondsById['player'] ?? 0,
+      lapStrengths: buildLapStrengths(scoreById['player'] ?? playerScore, 0, true),
     },
     ...fieldRivals.map((r, idx) => ({
       id: r.id,
@@ -734,12 +785,9 @@ export function simulateEventStage(
       carLabel: r.carLabel,
       isPlayer: false,
       finalPosition: r.finalPos,
-      gapSeconds: gapForPos(r.finalPos),
-      lapStrengths: [
-        1.0 + ((idx % 3) - 1) * 0.03,
-        1.0 + (((idx + 1) % 3) - 1) * 0.025,
-        1.0,
-      ],
+      gapSeconds: gapSecondsById[r.id] ?? 0,
+      lapStrengths: buildLapStrengths(scoreById[r.id] ?? avgScore, idx, false),
+      rivalPp: r.pp,
     })),
   ].sort((a, b) => a.finalPosition - b.finalPosition);
 
@@ -852,8 +900,12 @@ export function simulateEventStage(
     reasonIt = `Campionato Snodo chiuso al ${championshipFinalPosition}° posto: mancato il 1° posto finale -> Game Over KO.`;
     reasonEn = `Snodo Championship finished P${championshipFinalPosition}: missed 1st overall -> Game Over KO.`;
   } else if (hadMistakeOrDnf) {
-    reasonIt = 'Errore in gara dovuto al rischio elevato o telaio affaticato.';
-    reasonEn = 'Race mistake caused by excess push or fatigued chassis.';
+    reasonIt = won
+      ? 'Vittoria conquistata nonostante un errore in pista!'
+      : 'Errore in gara dovuto al rischio elevato o telaio affaticato.';
+    reasonEn = won
+      ? 'Race victory secured despite an on-track mistake!'
+      : 'Race mistake caused by excess push or fatigued chassis.';
   }
 
   // Scheletro timeline di gara (verrà popolato dal simulatore multi-agente a micro-settori nella Fase 4)
